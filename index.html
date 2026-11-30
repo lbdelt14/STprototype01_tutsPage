@@ -82,6 +82,15 @@ td.agree{color:var(--mint)}
 /* tomas de 16 cuadros (4 x 4) y de 24 (4 x 6): las versiones con cuadros intermedios */
 .vid img.r4{height:400%;transform:translate(calc(var(--fx4,0) * -25%),calc(var(--fy4,0) * -25%))}
 .vid img.r6{height:600%;transform:translate(calc(var(--fx6,0) * -25%),calc(var(--fy6,0) * -16.6667%))}
+/* SDN24:CSS */
+#sdn24{margin:20px 0 40px;border-top:2px solid var(--mint);padding-top:8px}
+#sdn24>h2{color:var(--mint);font-size:24px;margin:10px 0 4px}
+.sdn{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px;margin:12px 0}
+.sdn h3{margin:0 0 8px;font-size:15px}.sdn h3 span{font:400 11px var(--display);color:var(--ash);margin-left:6px}
+.sdpair{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@media (min-width:760px){.sdpair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.sdpair figure{margin:0}.sdpair figcaption{font:400 11px var(--display);color:var(--ash);margin-bottom:4px}
+/* SDN24:CSS-END */
 /* SEEDREF:CSS referencias para Seedance */
 #seedref{margin:20px 0 80px;border-top:2px solid var(--c-coco);padding-top:8px}
 #seedref>h2{color:var(--c-coco);font-size:24px;margin:10px 0 4px}
@@ -133,6 +142,102 @@ td.agree{color:var(--mint)}
     <div class="send"><button id="impBtn" type="button">CARGAR ELECCIONES</button><span id="impMsg"></span></div>
     <div class="tbl"><table id="sumT"></table></div>
   </section>
+  <!-- SDN24:START -->
+  <section id="sdn24">
+    <h2>SEEDANCE 24 FPS · RESULTADOS</h2>
+    <p class="intro">Las versiones suavizadas con Seedance (24 cuadros por segundo), al lado del video que había antes. Mirá si se entiende igual el gesto y si se ve mejor.</p>
+    <article class="sdn">
+      <h3>bike_pedalear <span>solo_34</span></h3>
+      <div class="sdpair"><figure><figcaption>ANTES (8 fps)</figcaption><div class="srvid"><video src="seedance_refs\bike_pedalear__solo_34.mp4" autoplay loop muted playsinline preload="metadata"></video></div></figure>
+      <figure><figcaption>SEEDANCE 24 FPS</figcaption><div class="srvid"><video src="seedance_24fps/ArcStyle_bike_pedalear_solo_34_seedance_24fps_tvanim.mp4" autoplay loop muted playsinline preload="metadata"></video></div></figure></div>
+    </article>
+    <article class="sdn">
+      <h3>bike_willy <span>solo_side</span></h3>
+      <div class="sdpair"><figure><figcaption>ANTES (8 fps)</figcaption><div class="srvid"><video src="seedance_refs\bike_willy__solo_side.mp4" autoplay loop muted playsinline preload="metadata"></video></div></figure>
+      <figure><figcaption>SEEDANCE 24 FPS</figcaption><div class="srvid"><video src="seedance_24fps/ArcStyle_bike_willy_solo_side_seedance_24fps_tvanim.mp4" autoplay loop muted playsinline preload="metadata"></video></div></figure></div>
+    </article>
+    <article class="sdn">
+      <h3>cerebro_pared <span>solo_34</span></h3>
+      <div class="sdpair"><figure><figcaption>ANTES (8 fps)</figcaption><div class="srvid"><video src="seedance_refs\cerebro_pared__solo_34.mp4" autoplay loop muted playsinline preload="metadata"></video></div></figure>
+      <figure><figcaption>SEEDANCE 24 FPS</figcaption><div class="srvid"><video src="seedance_24fps/ArcStyle_cerebro_pared_solo_34_seedance_24fps_tvanim.mp4" autoplay loop muted playsinline preload="metadata"></video></div></figure></div>
+    </article>
+    <article class="sdn">
+      <h3>containment_vuelta360 <span>solo_34</span></h3>
+      <div class="sdpair"><figure><figcaption>ANTES (8 fps)</figcaption><div class="srvid"><video src="seedance_refs\containment_vuelta360__solo_34.mp4" autoplay loop muted playsinline preload="metadata"></video></div></figure>
+      <figure><figcaption>SEEDANCE 24 FPS</figcaption><div class="srvid"><video src="seedance_24fps/ArcStyle_containment_vuelta360_solo_34_seedance_24fps_tvanim.mp4" autoplay loop muted playsinline preload="metadata"></video></div></figure></div>
+    </article>
+    <article class="sdn">
+      <h3>correr <span>solo_side · versión rápida</span></h3>
+      <div class="sdpair"><figure><figcaption>ANTES (8 fps)</figcaption><div class="srvid"><video src="seedance_refs\correr__solo_side_v3.mp4" autoplay loop muted playsinline preload="metadata"></video></div></figure>
+      <figure><figcaption>SEEDANCE 24 FPS</figcaption><div class="srvid"><video src="seedance_24fps/ArcStyle_correr_solo_side_seedance_24fps_fast_tvanim.mp4" autoplay loop muted playsinline preload="metadata"></video></div></figure></div>
+    </article>
+    <article class="sdn">
+      <h3>correr <span>solo_side</span></h3>
+      <div class="sdpair"><figure><figcaption>ANTES (8 fps)</figcaption><div class="srvid"><video src="seedance_refs\correr__solo_side_v3.mp4" autoplay loop muted playsinline preload="metadata"></video></div></figure>
+      <figure><figcaption>SEEDANCE 24 FPS</figcaption><div class="srvid"><video src="seedance_24fps/ArcStyle_correr_solo_side_seedance_24fps_tvanim.mp4" autoplay loop muted playsinline preload="metadata"></video></div></figure></div>
+    </article>
+    <article class="sdn">
+      <h3>empujar <span>solo_side</span></h3>
+      <div class="sdpair"><figure><figcaption>ANTES (8 fps)</figcaption><div class="srvid"><video src="seedance_refs\empujar__solo_side.mp4" autoplay loop muted playsinline preload="metadata"></video></div></figure>
+      <figure><figcaption>SEEDANCE 24 FPS</figcaption><div class="srvid"><video src="seedance_24fps/ArcStyle_empujar_solo_side_seedance_24fps_tvanim.mp4" autoplay loop muted playsinline preload="metadata"></video></div></figure></div>
+    </article>
+    <article class="sdn">
+      <h3>kermesse_aplastabichos <span>solo_34</span></h3>
+      <div class="sdpair"><figure><figcaption>ANTES (8 fps)</figcaption><div class="srvid"><video src="seedance_refs\kermesse_aplastabichos__solo_34.mp4" autoplay loop muted playsinline preload="metadata"></video></div></figure>
+      <figure><figcaption>SEEDANCE 24 FPS</figcaption><div class="srvid"><video src="seedance_24fps/ArcStyle_kermesse_aplastabichos_solo_34_seedance_24fps_tvanim.mp4" autoplay loop muted playsinline preload="metadata"></video></div></figure></div>
+    </article>
+    <article class="sdn">
+      <h3>kermesse_campana <span>solo_side</span></h3>
+      <div class="sdpair"><figure><figcaption>ANTES (8 fps)</figcaption><div class="srvid"><video src="seedance_refs\kermesse_campana__solo_side.mp4" autoplay loop muted playsinline preload="metadata"></video></div></figure>
+      <figure><figcaption>SEEDANCE 24 FPS</figcaption><div class="srvid"><video src="seedance_24fps/ArcStyle_kermesse_campana_solo_side_seedance_24fps_tvanim.mp4" autoplay loop muted playsinline preload="metadata"></video></div></figure></div>
+    </article>
+    <article class="sdn">
+      <h3>kermesse_tiro <span>solo_34</span></h3>
+      <div class="sdpair"><figure><figcaption>ANTES (8 fps)</figcaption><div class="srvid"><video src="seedance_refs\kermesse_tiro__solo_34.mp4" autoplay loop muted playsinline preload="metadata"></video></div></figure>
+      <figure><figcaption>SEEDANCE 24 FPS</figcaption><div class="srvid"><video src="seedance_24fps/ArcStyle_kermesse_tiro_solo_34_seedance_24fps_tvanim.mp4" autoplay loop muted playsinline preload="metadata"></video></div></figure></div>
+    </article>
+    <article class="sdn">
+      <h3>lab_darvuelta <span>solo_34</span></h3>
+      <div class="sdpair"><figure><figcaption>ANTES (8 fps)</figcaption><div class="srvid"><video src="seedance_refs\lab_darvuelta__solo_34.mp4" autoplay loop muted playsinline preload="metadata"></video></div></figure>
+      <figure><figcaption>SEEDANCE 24 FPS</figcaption><div class="srvid"><video src="seedance_24fps/ArcStyle_lab_darvuelta_solo_34_seedance_24fps_tvanim.mp4" autoplay loop muted playsinline preload="metadata"></video></div></figure></div>
+    </article>
+    <article class="sdn">
+      <h3>laststand_recargar <span>solo_side</span></h3>
+      <div class="sdpair"><figure><figcaption>ANTES (8 fps)</figcaption><div class="srvid"><video src="seedance_refs\laststand_recargar__solo_side.mp4" autoplay loop muted playsinline preload="metadata"></video></div></figure>
+      <figure><figcaption>SEEDANCE 24 FPS</figcaption><div class="srvid"><video src="seedance_24fps/ArcStyle_laststand_recargar_solo_side_seedance_24fps_tvanim.mp4" autoplay loop muted playsinline preload="metadata"></video></div></figure></div>
+    </article>
+    <article class="sdn">
+      <h3>rootking_esquivar <span>solo_34</span></h3>
+      <div class="sdpair"><figure><figcaption>ANTES (8 fps)</figcaption><div class="srvid"><video src="seedance_refs\rootking_esquivar__solo_34.mp4" autoplay loop muted playsinline preload="metadata"></video></div></figure>
+      <figure><figcaption>SEEDANCE 24 FPS</figcaption><div class="srvid"><video src="seedance_24fps/ArcStyle_rootking_esquivar_solo_34_seedance_24fps_tvanim.mp4" autoplay loop muted playsinline preload="metadata"></video></div></figure></div>
+    </article>
+    <article class="sdn">
+      <h3>rootking_revolver <span>solo_34</span></h3>
+      <div class="sdpair"><figure><figcaption>ANTES (8 fps)</figcaption><div class="srvid"><video src="seedance_refs\rootking_revolver__solo_34.mp4" autoplay loop muted playsinline preload="metadata"></video></div></figure>
+      <figure><figcaption>SEEDANCE 24 FPS</figcaption><div class="srvid"><video src="seedance_24fps/ArcStyle_rootking_revolver_solo_34_seedance_24fps_tvanim.mp4" autoplay loop muted playsinline preload="metadata"></video></div></figure></div>
+    </article>
+    <article class="sdn">
+      <h3>rootking_soplete <span>solo_34</span></h3>
+      <div class="sdpair"><figure><figcaption>ANTES (8 fps)</figcaption><div class="srvid"><video src="seedance_refs\rootking_soplete__solo_34.mp4" autoplay loop muted playsinline preload="metadata"></video></div></figure>
+      <figure><figcaption>SEEDANCE 24 FPS</figcaption><div class="srvid"><video src="seedance_24fps/ArcStyle_rootking_soplete_solo_34_seedance_24fps_tvanim.mp4" autoplay loop muted playsinline preload="metadata"></video></div></figure></div>
+    </article>
+    <article class="sdn">
+      <h3>rootking_willy <span>solo_side</span></h3>
+      <div class="sdpair"><figure><figcaption>ANTES (8 fps)</figcaption><div class="srvid"><video src="seedance_refs\rootking_willy__solo_side.mp4" autoplay loop muted playsinline preload="metadata"></video></div></figure>
+      <figure><figcaption>SEEDANCE 24 FPS</figcaption><div class="srvid"><video src="seedance_24fps/ArcStyle_rootking_willy_solo_side_seedance_24fps_tvanim.mp4" autoplay loop muted playsinline preload="metadata"></video></div></figure></div>
+    </article>
+    <article class="sdn">
+      <h3>soplete <span>solo_34</span></h3>
+      <div class="sdpair"><figure><figcaption>ANTES (8 fps)</figcaption><div class="srvid"><video src="seedance_refs\soplete__solo_34.mp4" autoplay loop muted playsinline preload="metadata"></video></div></figure>
+      <figure><figcaption>SEEDANCE 24 FPS</figcaption><div class="srvid"><video src="seedance_24fps/ArcStyle_soplete_solo_34_seedance_24fps_tvanim.mp4" autoplay loop muted playsinline preload="metadata"></video></div></figure></div>
+    </article>
+    <article class="sdn">
+      <h3>trepar <span>solo_back</span></h3>
+      <div class="sdpair"><figure><figcaption>ANTES (8 fps)</figcaption><div class="srvid"><video src="seedance_refs\trepar__solo_back.mp4" autoplay loop muted playsinline preload="metadata"></video></div></figure>
+      <figure><figcaption>SEEDANCE 24 FPS</figcaption><div class="srvid"><video src="seedance_24fps/ArcStyle_trepar_solo_back_seedance_24fps_tvanim.mp4" autoplay loop muted playsinline preload="metadata"></video></div></figure></div>
+    </article>
+  </section>
+  <!-- SDN24:END -->
   <!-- SEEDREF:START -->
   <section id="seedref">
     <h2>REFERENCIAS PARA SEEDANCE</h2>
