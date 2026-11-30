@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Containment Spin References</title>
+<style>
+  :root { --bg:#0d0b10; --card:#18151d; --ink:#f2ead9; --dim:#a79f92; --acc:#66ff73; --line:#2c2733; }
+  @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg:#f6f2ea; --card:#fff; --ink:#1d1a16; --dim:#5e574d; --acc:#1f8a35; --line:#ddd5c8; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, sans-serif; }
+  main { max-width:980px; margin:0 auto; padding:28px 16px 60px; }
+  h1 { font-size:24px; margin:0 0 6px; }
+  .lead { color:var(--dim); margin:0 0 26px; }
+  .ref { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin:0 0 18px; }
+  .ref h2 { font-size:17px; margin:0 0 4px; }
+  .ref h2 span { color:var(--acc); font-family:ui-monospace, monospace; margin-right:8px; }
+  .ref p { margin:0 0 12px; color:var(--dim); }
+  .ref img, .ref video { width:100%; height:auto; border-radius:6px; display:block; background:#000; }
+  code { font-family:ui-monospace, monospace; font-size:14px; }
+  pre { white-space:pre-wrap; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; font:14px/1.5 ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Containment · spin the phone 360° (first person)</h1>
+  <p class="lead">References for an image-to-video tutorial clip. Same shot and same motion as the existing “spin to summon Eleven” clip (04), but everything on the screens belongs to the Containment game.</p>
+
+  <section class="ref">
+    <h2><span>01</span>First and last frame</h2>
+    <p>Use as the start frame and the end frame (seamless loop). First-person view: both hands hold the phone in landscape. The TV shows the Containment pipe board with “VALVE OPEN!”. The phone shows the Containment controller with the prompt “ROUTE READY! SPIN YOUR PHONE 360° TO OPEN THE VALVE”.</p>
+    <img src="01_primer_cuadro.png" alt="First frame: first-person hands holding the phone, Containment on the TV and on the phone">
+  </section>
+
+  <section class="ref">
+    <h2><span>02</span>What the TV shows</h2>
+    <p>Real game capture. The TV must keep showing exactly this image during the whole clip.</p>
+    <img src="02_tele_containment.jpg" alt="Containment TV capture with VALVE OPEN">
+  </section>
+
+  <section class="ref">
+    <h2><span>03</span>What the phone screen shows</h2>
+    <p>Real phone capture (landscape). The phone screen keeps this image: it explains the gesture, spin the phone 360° to open the valve.</p>
+    <img src="03_celu_containment_girar.jpg" alt="Containment phone controller with the spin prompt">
+  </section>
+
+  <section class="ref">
+    <h2><span>04</span>Motion reference</h2>
+    <p>The existing clip. Copy this motion: both hands turn the phone like a steering wheel, hand over hand, one full turn, then back to the start pose. Same speed and rhythm.</p>
+    <video src="04_movimiento_giro_eleven.mp4" autoplay loop muted playsinline controls></video>
+  </section>
+
+  <h2>Prompt</h2>
+  <pre>Animate this exact illustration (01). Keep the same hands, phone, room, lighting, painted art style and first-person framing; the camera does not move. Copy the motion of the reference video (04): both hands hold the phone in landscape and turn it like a steering wheel, hand over hand, one full 360-degree turn, smooth and continuous, then back to the start pose, with the same speed and rhythm as the reference. Smooth, fluid motion with natural ease-in and ease-out, many in-between frames, no stepping, no morphing or melting. Hands and phone stay intact and the phone never changes hands. The TV keeps showing exactly the same Containment game image (02, pipe board with "VALVE OPEN!") and the phone screen keeps showing the Containment controller with the spin prompt (03). Perfect seamless loop (last frame matches the first). No added text, no cuts, no zoom, no camera shake. 24 fps.</pre>
+</main>
+</body>
+</html>
