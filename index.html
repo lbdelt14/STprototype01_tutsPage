@@ -586,6 +586,10 @@ function enter(p){
   if (p !== 'nico' || !Object.keys(all.nico).length) all.nico = Object.assign({}, NICO_FILE);
   PEOPLE.filter(q => q !== me).forEach(q => { try { const v = JSON.parse(localStorage.getItem('tutos_imp_' + q) || 'null'); if (v) all[q] = v; } catch(e) {} });
   build(); paint();
+  fetch('picks.json?t=' + Date.now()).then(r => r.ok ? r.json() : {}).then(j => {
+    PEOPLE.filter(q => q !== me && j[q] && Object.keys(j[q]).length).forEach(q => { all[q] = j[q]; });
+    paint();
+  }).catch(() => {});
   $('impBtn').onclick = () => {
     const lines = $('impTxt').value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
     const m = (lines[0] || '').match(/^TUTOS\s+(\w+)/i); const who = m ? m[1].toLowerCase() : '';
@@ -627,11 +631,13 @@ function paint(){
     c.classList.toggle('chosen', mine);
     c.setAttribute('aria-pressed', String(mine));
     const same = mine ? PEOPLE.filter(p => p !== me && all[p][f] === t) : [];
-    c.classList.toggle('shared', same.length > 0); if (same.length) c.style.setProperty('--pc2', 'var(--c-' + same[0] + ')');
+    const others = PEOPLE.filter(p => p !== me && all[p][f] === t);
+    c.classList.toggle('shared', false);
+    c.style.boxShadow = others.map((p, i) => '0 0 0 ' + (3 + i * 3) + 'px var(--c-' + p + ')').join(',');
     c.querySelector('.star').textContent = mine ? (same.length ? '★ ELEGIDO · ' + same.map(p => p.toUpperCase()).join(' + ') + ' TAMBIÉN' : '★ ELEGIDO') : 'ELEGIR';
     const dots = c.querySelector('.dots'); dots.textContent = '';
     PEOPLE.filter(p => p !== me && all[p][f] === t).forEach(p => {
-      const s = document.createElement('span'); s.className = 'dot'; s.textContent = p.toUpperCase();
+      const s = document.createElement('span'); s.className = 'dot'; s.textContent = 'ELIGIÓ ' + p.toUpperCase();
       s.style.setProperty('--pc', 'var(--c-' + p + ')'); dots.appendChild(s);
     });
   });
