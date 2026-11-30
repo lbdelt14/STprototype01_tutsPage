@@ -1,1 +1,33 @@
-{}
+{
+ "abru": {
+  "centrar": "centrar_still",
+  "correr": "solo_side_v3",
+  "trepar": "solo_back",
+  "soplete": "solo_34",
+  "empujar": "solo_34",
+  "lab_caminar": "solo_34_v2",
+  "lab_darvuelta": "seedance_pov_v3",
+  "laststand_disparar": "solo_pov_v2fix",
+  "laststand_recargar": "solo_back",
+  "containment_consola": "solo_hands",
+  "containment_vuelta360": "seedance_pov_v1",
+  "bike_pedalear": "solo_34_v2",
+  "bike_willy": "solo_side",
+  "longnight_consola": "solo_hands",
+  "longnight_eleven": "solo_pov_v1fix",
+  "cerebro_senal": "pov_still",
+  "cerebro_sintonia": "solo_pov",
+  "cerebro_pared": "solo_34",
+  "kermesse_dardos": "solo_pov_v2",
+  "kermesse_campana": "solo_side",
+  "kermesse_tiro": "solo_34",
+  "kermesse_caballitos": "solo_pov_v2fix",
+  "kermesse_laberinto": "solo_pov_v2",
+  "kermesse_aplastabichos": "solo_back",
+  "rootking_willy": "solo_side",
+  "rootking_palo": "solo_back",
+  "rootking_soplete": "solo_34",
+  "rootking_revolver": "solo_34",
+  "rootking_esquivar": "solo_side"
+ }
+}
