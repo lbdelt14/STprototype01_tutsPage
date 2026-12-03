@@ -7,13 +7,13 @@
 <title>STRANGEVERSE — Playable Prototype Pitch</title>
 <meta name="description" content="A Stranger Things party game you play with the phone already in your pocket. Playable prototype pitch.">
 <link rel="icon" type="image/png" href="img/ui/favicon.png">
-<link rel="stylesheet" href="css/pitch.css?v=11">
+<link rel="stylesheet" href="css/pitch.css?v=13">
 <!-- marks JS as available so the scroll-reveal hidden state applies only when JS runs -->
 <script>document.documentElement.classList.add('js');</script>
 <script src="js/pitch.js?v=3" defer></script>
 </head>
 <body>
-<div id="pwGate" style="position:fixed;inset:0;z-index:99999;background:radial-gradient(ellipse at 50% 38%,#2a0a0e 0%,#0b0709 55%,#050406 100%);display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif"><form id="pwForm" style="display:flex;flex-direction:column;align-items:stretch;gap:14px;width:min(380px,88vw)"><img src="img/logo/strangeverse_roots.webp" alt="Inside the Strangeverse" width="1100" height="337" style="width:100%;height:auto;margin-bottom:6px;filter:drop-shadow(0 0 22px rgba(229,9,20,.45))"><span style="text-align:center;color:#ffb23e;font:700 12px/1 ui-monospace,Consolas,monospace;letter-spacing:.28em;margin-bottom:8px">PROTOTYPE PITCH · PRIVATE</span><input id="pwIn" type="password" placeholder="Password" autocomplete="current-password" style="padding:14px;border-radius:8px;border:1px solid #4a2228;background:rgba(20,12,16,.85);color:#fff;font-size:16px;text-align:center;letter-spacing:.1em;outline:none"><button style="padding:14px;border:0;border-radius:8px;background:#e50914;color:#fff;font-weight:900;letter-spacing:.2em;font-size:15px;box-shadow:0 0 24px rgba(229,9,20,.45);cursor:pointer">ENTER</button><span id="pwMsg" style="text-align:center;color:#ff8080;font-size:13px;min-height:16px"></span></form></div><script>(function(){const H="c577df93dec81b8c845eca8aa2c53df33c2844e3afdbb117f05827aefe158e40";const g=document.getElementById("pwGate");async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}try{if(sessionStorage.getItem("pitch_ok")==="1"){g.remove();return;}}catch(e){}document.getElementById("pwForm").onsubmit=async function(e){e.preventDefault();if(await sha(document.getElementById("pwIn").value.trim().toLowerCase())===H){try{sessionStorage.setItem("pitch_ok","1")}catch(e){}g.remove();}else document.getElementById("pwMsg").textContent="Wrong password";};})();</script>
+<div id="pwGate" style="position:fixed;inset:0;z-index:99999;background:radial-gradient(ellipse at 50% 38%,#2a0a0e 0%,#0b0709 55%,#050406 100%);display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif"><form id="pwForm" style="display:flex;flex-direction:column;align-items:stretch;gap:14px;width:min(380px,88vw)"><img src="img/logo/strangeverse_neonred.webp" alt="Inside the Strangeverse" width="1200" height="394" style="width:100%;height:auto;margin-bottom:6px;filter:drop-shadow(0 0 22px rgba(229,9,20,.45))"><span style="text-align:center;color:#ffb23e;font:700 12px/1 ui-monospace,Consolas,monospace;letter-spacing:.28em;margin-bottom:8px">PROTOTYPE PITCH · PRIVATE</span><input id="pwIn" type="password" placeholder="Password" autocomplete="current-password" style="padding:14px;border-radius:8px;border:1px solid #4a2228;background:rgba(20,12,16,.85);color:#fff;font-size:16px;text-align:center;letter-spacing:.1em;outline:none"><button style="padding:14px;border:0;border-radius:8px;background:#e50914;color:#fff;font-weight:900;letter-spacing:.2em;font-size:15px;box-shadow:0 0 24px rgba(229,9,20,.45);cursor:pointer">ENTER</button><span id="pwMsg" style="text-align:center;color:#ff8080;font-size:13px;min-height:16px"></span></form></div><script>(function(){const H="c577df93dec81b8c845eca8aa2c53df33c2844e3afdbb117f05827aefe158e40";const g=document.getElementById("pwGate");async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}try{if(sessionStorage.getItem("pitch_ok")==="1"){g.remove();return;}}catch(e){}document.getElementById("pwForm").onsubmit=async function(e){e.preventDefault();if(await sha(document.getElementById("pwIn").value.trim().toLowerCase())===H){try{sessionStorage.setItem("pitch_ok","1")}catch(e){}g.remove();}else document.getElementById("pwMsg").textContent="Wrong password";};})();</script>
 
 
 <!-- ===== TOP BAR ===== -->
@@ -23,7 +23,7 @@
   <div class="topbar__right">
   <nav class="topbar__nav" aria-label="Sections">
     <a href="#s00">HOME</a><a href="#idea">IDEA</a><a href="#s01">01</a><a href="#s02">02</a><a href="#s03">03</a><a href="#s04">04</a>
-    <a href="#s05">05</a><a href="#s06">06</a><a href="#s07">07</a><a href="#s08">08</a><a href="#s09">09</a>
+    <a href="#s05">05</a><a href="#s06">06</a><a href="#s07">07</a><a href="#s08">08</a><a href="#s09">09</a><a href="#s10">10</a>
   </nav>
   <!-- cartelito: título de la sección en pantalla (lo completa js/pitch.js; HOME en la portada) -->
   <span class="topbar__here" aria-live="polite">HOME</span>
@@ -45,7 +45,7 @@
   </a>
   <div class="hero__vhs">REC <span class="rec">●</span> PROTOTYPE BUILD — UE 5.6</div>
   <div class="wrap hero__content">
-    <img class="hero__logo" src="img/logo/strangeverse_roots.webp" width="1100" height="337" alt="Inside the Strangeverse">
+    <img class="hero__logo" src="img/logo/strangeverse_neonred.webp" width="1200" height="394" alt="Inside the Strangeverse">
     <p class="kicker">PLAYABLE PROTOTYPE — PROPOSAL FOR NETFLIX GAMES</p>
     <h1 class="byod" aria-label="Bring your own device"><span><b>B</b>RING</span> <span><b>Y</b>OUR</span> <span><b>O</b>WN</span> <span><b>D</b>EVICE.</span></h1>
     <p class="lead hero__sub">A Stranger Things party game you play with the phone already in your pocket. Scan a QR code, type your name, and the phone's gyroscope turns it into a motion controller: swing, shake, tilt and aim your way through Hawkins. The prototype runs today.</p>
@@ -79,7 +79,7 @@
       <p class="lead">Our proposal is a spin-off story of the series, alongside the animated season <em>Stranger Things: Tales from '85</em>. As the story unfolds, it links one game to the next: every rift opens onto a different kind of game from a different era of play.</p>
       <p>A pixel-art overworld, a light-gun shooter, a radio puzzle, a carnival of fair games, a horde survivor, a final boss: genres people grew up with, revived with the phone as the controller.</p>
       <p><strong>Co-op and competitive:</strong> the party plays every game together, but every game is also scored. Friends team up to beat the world and compete for the top spot while the story moves forward.</p>
-      <p><strong>Points that buy things:</strong> every game pays out points, and they add up to each player's final score. That score is also a currency for props: spent along the run or at the end of it (when exactly is still to be decided). See <a href="#s09">Replayability</a>.</p>
+      <p><strong>Points that buy things:</strong> every game pays out points, and they add up to each player's final score. That score is also a currency for props: spent along the run or at the end of it (when exactly is still to be decided). See <a href="#s10">Replayability</a>.</p>
       <ul class="chips idea__eras" aria-label="Kinds of games">
         <!-- al pasar el mouse (o tocar / enfocar) cada chip muestra su imagen en el recuadro de la izquierda:
              data-peek = imagen, data-cap = texto. Para usar otra referencia, cambiar data-peek -->
@@ -421,8 +421,7 @@
   </div>
   <div class="wrap grid">
     <div class="verse__logo span-12 reveal">
-      <img src="img/logo/hub_stranger_neon.webp" width="1100" height="385" loading="lazy" alt="Inside the Strangeverse">
-      <img class="verse__tag" src="img/logo/hub_stranger_tag_roots.webp" width="1200" height="202" loading="lazy" alt="Where dimensions get strange">
+      <img src="img/logo/strangeverse_neonred.webp" width="1200" height="394" loading="lazy" alt="Inside the Strangeverse">
     </div>
     <div class="col-text col-text--wide reveal">
       <div class="sechead"><span class="num" aria-hidden="true">08</span>
@@ -442,7 +441,7 @@
 
     <!-- dimension cards: grey logo, colour on hover; status chip is plain text -->
     <ul class="dims span-12 reveal">
-      <li class="dim is-live"><div class="dim__logo"><img src="img/logo/hub_stranger_neon.webp" width="1100" height="385" loading="lazy" alt="Stranger Things: Inside the Strangeverse"></div>
+      <li class="dim is-live"><div class="dim__logo"><img src="img/logo/strangeverse_neonred.webp" width="1200" height="394" loading="lazy" alt="Stranger Things: Inside the Strangeverse"></div>
         <span class="status status--live">PLAYABLE</span></li>
       <li class="dim" tabindex="0"><div class="dim__logo"><img class="grey" src="img/logo/hub_squid_grey.png" width="800" height="438" loading="lazy" alt="Squid Game"><img class="colour" src="img/logo/hub_squid.png" width="800" height="438" loading="lazy" alt=""></div>
         <span class="status status--soon">COMING SOON</span></li>
@@ -465,7 +464,7 @@
 <!-- VHS tracking line between acts -->
 <hr class="tracking">
 
-<!-- ===== 09 · REPLAYABILITY ===== -->
+<!-- ===== 09 · YOUR PROFILE (puntos por nombre + galería de arte) ===== -->
 <section id="s09" class="section">
   <!-- guirnalda arriba de la sección, en el aire de arriba (no corre el contenido) -->
   <div class="lights lights--top" aria-hidden="true">
@@ -475,15 +474,37 @@
   <div class="wrap grid">
     <div class="col-text col-text--wide reveal">
       <div class="sechead"><span class="num" aria-hidden="true">09</span>
-        <p class="kicker">09 · REPLAYABILITY</p>
+        <p class="kicker">09 · YOUR PROFILE</p>
         <h2>YOUR POINTS COME HOME WITH YOU.</h2>
       </div>
     </div>
     <div class="col-side reveal">
       <p class="lead">A party game gets played again when there is something to come back for. Every player keeps a profile under the name they type on the phone: points, what they bought and what they are wearing. Come back another night, or join halfway through a run, type the same name and pick up where you left off.</p>
-      <p>Three places on the map give the party a reason to leave the main road, and one shop gives every point a place to go: the <strong>Kermesse</strong>, the <strong>locked level</strong> and the <strong>Starcourt Shop</strong>. At the top of the shelf waits the <strong>walkman</strong>.</p>
       <p><strong>The art gallery:</strong> somewhere along the way the party unlocks a gallery, shown on the map as a pixel-art easel. Inside: sketches, character art, boards and maps from the making of the game. New pieces are added as the run goes on, and some are collectibles hidden in the games: posters, movie bills, comic covers and other '80s memorabilia, always nodding to the pop culture of the era, the same way the series does. You pick them up along the way, they go up on the gallery walls, and you can come back and look at them any time.</p>
-      <p><strong>Where they hide:</strong> each game hides one or two, tied to what you already do in it. In the Bike Chase one shows up at a hard moment and you have to pop a wheelie off a ramp to grab it in the air; at the Kermesse they are the rare prizes; in Last Stand you shoot something in the background that is not a monster. The gallery reads like a sticker album with empty slots and a small hint for each, some can be bought in the shop, duplicates sell for points, and players can trade with each other from the phone.</p>
+      <p><strong>Where they hide:</strong> each game hides one or two, tied to what you already do in it. In the Bike Chase one shows up at a hard moment and you have to pop a wheelie off a ramp to grab it in the air; at the Kermesse they are the rare prizes; in Last Stand you shoot something in the background that is not a monster. The gallery reads like a sticker album with empty slots and a small hint for each, some can be bought in the shop, duplicates sell for points, and players can trade with each other from the phone. Lost art unlocked by playing on (see <a href="#s10">Replayability</a>) ends up on these walls too.</p>
+    </div>
+    <p class="ask span-12 reveal"><strong>Still to decide:</strong> which moments unlock the art gallery and the hidden tapes.</p>
+  </div>
+</section>
+
+<!-- ===== 10 · REPLAYABILITY (kermesse, nivel bloqueado, starcourt shop, walkman) ===== -->
+<section id="s10" class="section band">
+  <!-- guirnalda arriba de la sección, en el aire de arriba (no corre el contenido) -->
+  <div class="lights lights--top" aria-hidden="true">
+    <svg class="lights__wire" viewBox="0 0 1600 30" preserveAspectRatio="none"><path d="M0 4 Q50 24 100 4 Q150 24 200 4 Q250 24 300 4 Q350 24 400 4 Q450 24 500 4 Q550 24 600 4 Q650 24 700 4 Q750 24 800 4 Q850 24 900 4 Q950 24 1000 4 Q1050 24 1100 4 Q1150 24 1200 4 Q1250 24 1300 4 Q1350 24 1400 4 Q1450 24 1500 4 Q1550 24 1600 4"/></svg>
+    <ul><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul>
+  </div>
+  <div class="wrap grid">
+    <div class="col-text col-text--wide reveal">
+      <div class="sechead"><span class="num" aria-hidden="true">10</span>
+        <p class="kicker">10 · REPLAYABILITY</p>
+        <h2>THERE'S ALWAYS ONE MORE ROUND.</h2>
+      </div>
+    </div>
+    <div class="col-side reveal">
+      <p class="lead">The idea is simple: keep playing and keep exploring. Every run can unlock something new: new items, new skins, hidden characters, unseen cinematics and lost art for the <a href="#s09">gallery</a>.</p>
+      <p>Three places on the map give the party a reason to leave the main road, and one shop gives every point a place to go: the <strong>Kermesse</strong>, the <strong>locked level</strong> and the <strong>Starcourt Shop</strong>. At the top of the shelf waits the <strong>walkman</strong>.</p>
+      <p>Items are in the build today. New skins, hidden characters, unseen cinematics and lost art are the plan for what playing on unlocks.</p>
     </div>
     <!-- STARCOURT SHOP: la tienda 3D (ShopStage.cpp / RunnerShop.cpp / StrangeShop.cpp); captura -shoptest con 4 jugadores -->
     <figure class="span-12 reveal">
@@ -542,8 +563,30 @@
       <li><span class="steps__n">01</span><h3>PLAY &amp; FARM</h3><p>Every game pays out points, per player, saved by name. The Kermesse and the locked level are where you go for more.</p></li>
       <li><span class="steps__n">02</span><h3>SHOP &amp; WEAR</h3><p>Spend them at the Starcourt Shop. Your kid wears it in your colour, run after run.</p></li>
       <li><span class="steps__n">03</span><h3>SAVE FOR THE WALKMAN</h3><p>The last big buy, around three quarters in. Then play back every tape you found.</p></li>
+      <li><span class="steps__n">04</span><h3>PLAY ON, UNLOCK MORE</h3><p>Exploring and replaying opens what no shop sells (planned): skins, hidden characters, cinematics, lost art.</p></li>
     </ol>
-    <p class="ask span-12 reveal"><strong>Still to decide:</strong> whether points are spent during the run or only at the end, the walkman's price and the exact point where it comes within reach, what the locked level plays like and what opens it, and which moments unlock the hidden tapes and the art gallery.</p>
+    <p class="ask span-12 reveal"><strong>Still to decide:</strong> whether points are spent during the run or only at the end; the walkman's price and the exact point where it comes within reach; what the locked level plays like and what opens it; and which rewards are earned by playing and exploring (skins, hidden characters, cinematics, lost art) versus bought in the shop (items, outfits, the walkman).</p>
+    <!-- cierre de la 10: competir + coleccionar ("platinar el juego"). El medidor es una maqueta en HTML, no una captura -->
+    <div class="platinum span-12 reveal">
+      <div class="platinum__text">
+        <p class="kicker">THE COMPLETIONIST HOOK</p>
+        <p class="platinum__line">PLAY TO UNLOCK THE WHOLE MAP.<br>GO FOR <span>100% COMPLETION.</span></p>
+        <p>It's not only about winning the night. It's about the urge to hit 100% completion: every item, every skin, every hidden character, every cinematic, every lost piece of art. Friends compete for the top spot on the night and race each other to a full collection across many nights.</p>
+      </div>
+      <figure class="platinum__card" aria-label="Collection tracker mock-up">
+        <p class="platinum__head"><span>COLLECTION</span><b>37%</b></p>
+        <div class="platinum__bar" aria-hidden="true"><i style="width:37%"></i></div>
+        <ul class="platinum__list">
+          <li><span>ITEMS</span><b>6 / 9</b></li>
+          <li><span>CASSETTES</span><b>4 / 12</b></li>
+          <li><span>GALLERY &amp; LOST ART</span><b>11 / 30</b></li>
+          <li class="is-locked"><span>SKINS</span><b>? / ?</b></li>
+          <li class="is-locked"><span>HIDDEN CHARACTERS</span><b>? / ?</b></li>
+          <li class="is-locked"><span>CINEMATICS</span><b>? / ?</b></li>
+        </ul>
+        <figcaption>MOCK-UP — PER-PLAYER TRACKER, NOT IN THE BUILD YET. NUMBERS ARE EXAMPLES.</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
@@ -554,7 +597,7 @@
   <!-- divisor neón de raíces: una sola vez, como entrada al cierre (reemplaza el filete de arriba) -->
   <img class="close__divider" src="img/logo/divider_roots.webp" width="1200" height="223" loading="lazy" alt="" aria-hidden="true">
   <div class="wrap close__inner reveal">
-    <img class="close__logo" src="img/logo/strangeverse_roots.webp" width="1100" height="337" loading="lazy" alt="Inside the Strangeverse">
+    <img class="close__logo" src="img/logo/strangeverse_neonred.webp" width="1200" height="394" loading="lazy" alt="Inside the Strangeverse">
     <h2 class="close__title">THE PROTOTYPE IS READY TO PLAY. BRING YOUR PHONE.</h2>
     <p class="lead">Live demo available on request — a TV, a Wi-Fi network and up to four phones.</p>
     <!-- EDIT: name / email -->
