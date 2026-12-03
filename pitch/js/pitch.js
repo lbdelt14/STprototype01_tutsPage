@@ -90,4 +90,18 @@
     // siempre hay uno elegido: arranca con el primero y queda el último que se pasó con el mouse
     if (chipsP.length) show(chipsP[0]);
   }
+  // 5) 04 · QR JOIN: el nombre se escribe letra por letra (img[data-frames]); se queda un rato en el último cuadro y vuelve
+  //    a empezar. Con reduced-motion queda fijo el último (el src del HTML).
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('img[data-frames]').forEach(function (img) {
+    var frames = img.getAttribute('data-frames').split(/\s+/);
+    if (reduce || frames.length < 2) return;
+    frames.forEach(function (f) { var i = new Image(); i.src = f; });   // precarga: sin parpadeo entre cuadros
+    var k = frames.length - 1;
+    (function tick() {
+      k = (k + 1) % frames.length;
+      img.src = frames[k];
+      setTimeout(tick, k === frames.length - 1 ? 1800 : k === 0 ? 650 : 380);
+    })();
+  });
 })();

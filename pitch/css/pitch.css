@@ -750,3 +750,32 @@ html.crt .crt-glass::before { display: none; }
 .platinum__list .is-locked span::after { content: " · LOCKED"; color: var(--red-glow); }   /* lo que todavía no existe en el build */
 .platinum__card figcaption { margin-top: 12px; font-size: .625rem; }
 @media (max-width: 900px) { .platinum__text, .platinum__card { grid-column: 1 / -1; } }
+
+/* 04 · QR JOIN: los tres pasos con su imagen arriba (QR -> elegir chico -> nombre). La raya roja va por paso, debajo de
+   la imagen, y sigue hasta el próximo para que se lea como una sola línea de 01 a 03 */
+.steps--media::before { display: none; }
+.steps--media li { padding-top: 0; display: flex; flex-direction: column; }
+.steps__shot { margin: 0 0 22px; aspect-ratio: 1 / 1; overflow: hidden; border: 1px solid var(--line); border-radius: 4px;
+  background: #050507; box-shadow: var(--shadow); }
+.steps__shot a, .steps__shot img { display: block; width: 100%; height: 100%; }
+.steps__shot img { object-fit: cover; }
+.steps__shot--phone { border-radius: 22px; border: 6px solid #1b1a1f; box-shadow: 0 0 0 1px var(--line), var(--shadow); }
+.steps__body { position: relative; padding-top: 44px; }
+.steps__body::before { content: ""; position: absolute; left: 0; right: calc(-1 * var(--gutter)); top: 13px; height: 1px; background: var(--red); opacity: .8; }
+.steps--media li:last-child .steps__body::before { right: 0; }
+.steps__cap { color: var(--ash); font-family: var(--mono); font-size: var(--fs-caption); letter-spacing: .12em; text-transform: uppercase;
+  margin: -24px 0 0; max-width: 90ch; }
+@media (max-width: 900px) {
+  .steps--media { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .steps--media .steps__body::before { right: -14px; }
+  .steps__shot--phone { border-width: 4px; border-radius: 16px; }
+}
+@media (max-width: 520px) {
+  /* en el celu: un paso abajo del otro, imagen a lo ancho y el texto debajo (sin la raya vertical de .steps) */
+  .steps--media { grid-template-columns: 1fr; row-gap: 36px; }
+  .steps--media::before { display: none; }
+  .steps--media li { padding: 0; }
+  .steps--media .steps__shot { width: min(100%, 340px); }
+  .steps--media .steps__body::before { right: 0; }
+  .steps__cap { margin-top: -8px; }
+}
