@@ -456,7 +456,7 @@ figcaption { color: var(--ash); font-size: var(--fs-caption); letter-spacing: 0.
     linear-gradient(to right, rgba(7, 6, 10, .80) 0%, rgba(7, 6, 10, .40) 45%, rgba(7, 6, 10, .10) 100%),
     radial-gradient(ellipse at 62% 38%, transparent 58%, rgba(0, 0, 0, .55) 100%);
 }
-.hero__logo { width: min(580px, 80vw); margin: 0 0 28px -8px; animation: flicker 1.2s linear 1 both; }
+.hero__logo { width: min(700px, 90vw); margin: 0 0 28px -8px; animation: flicker 1.2s linear 1 both; }
 .hero h1 {
   text-shadow: -1px 0 rgba(255, 45, 63, .6), 1px 0 rgba(94, 159, 176, .45),   /* VHS chromatic split */
                0 2px 24px rgba(7, 6, 10, .85), 0 0 60px rgba(7, 6, 10, .55);   /* local scrim: photo stays bright */
@@ -502,7 +502,7 @@ figcaption { color: var(--ash); font-size: var(--fs-caption); letter-spacing: 0.
   background: radial-gradient(ellipse 50% 60% at 50% 45%, rgba(122, 12, 26, .45), transparent 75%);
 }
 .verse .sechead { margin-top: 24px; }
-.verse__logo img { width: min(640px, 86%); filter: drop-shadow(0 0 30px rgba(255, 45, 63, .35)); }
+.verse__logo img { width: min(760px, 94%); filter: drop-shadow(0 0 30px rgba(255, 45, 63, .35)); }
 /* bajada con raíces: más alta que la vieja y el texto ocupa ~3/4 del ancho, por eso va más ancha y pegada al logo */
 .verse__logo .verse__tag { width: min(620px, 94%); margin-top: -8px; filter: none; }
 .verse__tv { max-width: 1040px; justify-self: center; width: 100%; }
@@ -544,7 +544,7 @@ figcaption { color: var(--ash); font-size: var(--fs-caption); letter-spacing: 0.
 /* divisor neón arriba del cierre: hace de filete y deja el aire de la sección abajo */
 .close__divider { width: min(680px, 92%); margin: clamp(24px, 4vw, 48px) auto clamp(56px, 7vw, 104px); opacity: .95; }
 .close__inner { display: flex; flex-direction: column; align-items: center; }
-.close__logo { width: min(340px, 72vw); margin-bottom: 40px; }
+.close__logo { width: min(520px, 86vw); margin-bottom: 40px; }
 .close__title { font-size: clamp(1.8rem, 3.6vw, 3rem); max-width: 22ch; margin-bottom: 24px; }
 .close .lead { color: var(--ash); }
 .contact { color: var(--amber); margin-top: 16px; }
