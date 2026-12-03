@@ -7,13 +7,13 @@
 <title>STRANGEVERSE — Playable Prototype Pitch</title>
 <meta name="description" content="A Stranger Things party game you play with the phone already in your pocket. Playable prototype pitch.">
 <link rel="icon" type="image/png" href="img/ui/favicon.png">
-<link rel="stylesheet" href="css/pitch.css?v=8">
+<link rel="stylesheet" href="css/pitch.css?v=10">
 <!-- marks JS as available so the scroll-reveal hidden state applies only when JS runs -->
 <script>document.documentElement.classList.add('js');</script>
 <script src="js/pitch.js?v=3" defer></script>
 </head>
 <body>
-<div id="pwGate" style="position:fixed;inset:0;z-index:99999;background:#07060a;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif"><form id="pwForm" style="display:flex;flex-direction:column;gap:12px;width:min(320px,86vw)"><b style="color:#e50914;letter-spacing:.12em;font-size:20px">STRANGE THING · PITCH</b><input id="pwIn" type="password" placeholder="Contraseña" autocomplete="current-password" style="padding:12px;border-radius:6px;border:1px solid #444;background:#15131a;color:#fff;font-size:16px"><button style="padding:12px;border:0;border-radius:6px;background:#e50914;color:#fff;font-weight:800;letter-spacing:.1em">ENTRAR</button><span id="pwMsg" style="color:#ff8080;font-size:13px"></span></form></div><script>(function(){const H="c577df93dec81b8c845eca8aa2c53df33c2844e3afdbb117f05827aefe158e40";const g=document.getElementById("pwGate");async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}try{if(sessionStorage.getItem("pitch_ok")==="1"){g.remove();return;}}catch(e){}document.getElementById("pwForm").onsubmit=async function(e){e.preventDefault();if(await sha(document.getElementById("pwIn").value.trim().toLowerCase())===H){try{sessionStorage.setItem("pitch_ok","1")}catch(e){}g.remove();}else document.getElementById("pwMsg").textContent="Contraseña incorrecta";};})();</script>
+<div id="pwGate" style="position:fixed;inset:0;z-index:99999;background:radial-gradient(ellipse at 50% 38%,#2a0a0e 0%,#0b0709 55%,#050406 100%);display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif"><form id="pwForm" style="display:flex;flex-direction:column;align-items:stretch;gap:14px;width:min(380px,88vw)"><img src="img/logo/strangeverse_roots.webp" alt="Inside the Strangeverse" width="1100" height="337" style="width:100%;height:auto;margin-bottom:6px;filter:drop-shadow(0 0 22px rgba(229,9,20,.45))"><span style="text-align:center;color:#ffb23e;font:700 12px/1 ui-monospace,Consolas,monospace;letter-spacing:.28em;margin-bottom:8px">PROTOTYPE PITCH · PRIVATE</span><input id="pwIn" type="password" placeholder="Password" autocomplete="current-password" style="padding:14px;border-radius:8px;border:1px solid #4a2228;background:rgba(20,12,16,.85);color:#fff;font-size:16px;text-align:center;letter-spacing:.1em;outline:none"><button style="padding:14px;border:0;border-radius:8px;background:#e50914;color:#fff;font-weight:900;letter-spacing:.2em;font-size:15px;box-shadow:0 0 24px rgba(229,9,20,.45);cursor:pointer">ENTER</button><span id="pwMsg" style="text-align:center;color:#ff8080;font-size:13px;min-height:16px"></span></form></div><script>(function(){const H="c577df93dec81b8c845eca8aa2c53df33c2844e3afdbb117f05827aefe158e40";const g=document.getElementById("pwGate");async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}try{if(sessionStorage.getItem("pitch_ok")==="1"){g.remove();return;}}catch(e){}document.getElementById("pwForm").onsubmit=async function(e){e.preventDefault();if(await sha(document.getElementById("pwIn").value.trim().toLowerCase())===H){try{sessionStorage.setItem("pitch_ok","1")}catch(e){}g.remove();}else document.getElementById("pwMsg").textContent="Wrong password";};})();</script>
 
 
 <!-- ===== TOP BAR ===== -->
@@ -45,7 +45,7 @@
   </a>
   <div class="hero__vhs">REC <span class="rec">●</span> PROTOTYPE BUILD — UE 5.6</div>
   <div class="wrap hero__content">
-    <img class="hero__logo" src="img/logo/strangeverse.png" width="1040" height="365" alt="Inside the Strangeverse">
+    <img class="hero__logo" src="img/logo/strangeverse_roots.webp" width="1100" height="337" alt="Inside the Strangeverse">
     <p class="kicker">PLAYABLE PROTOTYPE — PROPOSAL FOR NETFLIX GAMES</p>
     <h1 class="byod" aria-label="Bring your own device"><span><b>B</b>RING</span> <span><b>Y</b>OUR</span> <span><b>O</b>WN</span> <span><b>D</b>EVICE.</span></h1>
     <p class="lead hero__sub">A Stranger Things party game you play with the phone already in your pocket. Scan a QR code, type your name, and the phone's gyroscope turns it into a motion controller: swing, shake, tilt and aim your way through Hawkins. The prototype runs today.</p>
@@ -91,7 +91,7 @@
   </div>
 </section>
 
-<!-- ===== 01 · CINEMA INTO PLAY ===== -->
+<!-- ===== 01 · BRING YOUR OWN DEVICE (antes 03) ===== -->
 <section id="s01" class="section">
   <!-- guirnalda arriba de la sección, en el aire de arriba (no corre el contenido) -->
   <div class="lights lights--top" aria-hidden="true">
@@ -101,42 +101,22 @@
   <div class="wrap grid">
     <div class="col-text col-text--wide reveal">
       <div class="sechead"><span class="num" aria-hidden="true">01</span>
-        <p class="kicker">01 · CUTSCENE + GAMEPLAY</p>
-        <h2>THE CUT ENDS. YOUR HANDS ARE ALREADY MOVING.</h2>
+        <p class="kicker">01 · BYOD</p>
+        <h2>THE CONTROLLER IS ALREADY IN THE ROOM.</h2>
       </div>
     </div>
     <div class="col-side reveal">
-      <p class="lead">It is a Netflix world, so it should feel directed. The prologue opens on a cinematic chase, then drops to slow motion and hands the scene to the players: shake to run. Chapters open with a camera move, the boss gets his own camera, and the ending shatters the screen into the next dimension.</p>
-      <p><strong>Why:</strong> the cut-to-play hand-off is where a viewer becomes a player. We keep cutscenes short and always end them on a prompt.</p>
+      <p class="lead">Party games die at the controller count. Ours starts from the one device every guest brings: their phone. No pads to buy, pair or charge. The TV, laptop or tablet only displays; all input comes from the phones.</p>
+      <p><strong>Why it fits Netflix:</strong> the audience is already on the couch with a phone in hand. The game opens in the phone's browser, so there is nothing to install before the fun starts.</p>
+      <p><strong>Trade-off:</strong> a phone has no sticks or triggers. We design for it instead of around it: big readable gestures, one-thumb touch, vibration as feedback, and a phone screen that reshapes itself for every game.</p>
     </div>
-
-    <figure class="strip span-12 reveal">
-      <p class="strip__title">PROLOGUE</p>
-      <ol class="strip__frames">
-        <li><a href="img/full/s06_a1_cut.jpg"><img src="img/sec/s06_a1_cut.jpg" width="640" height="360" loading="lazy" alt="Low angle: three Demogorgons on the forest path"></a><span>CUT</span></li>
-        <li><a href="img/full/s06_a2_cut.jpg"><img src="img/sec/s06_a2_cut.jpg" width="640" height="360" loading="lazy" alt="Letterboxed shot: the kids run toward the camera, creatures behind"></a><span>CUT</span></li>
-        <li><a href="img/full/s06_a3_cut.jpg"><img src="img/sec/s06_a3_cut.jpg" width="640" height="360" loading="lazy" alt="Letterboxed wide shot: four kids running, Demogorgons chasing"></a><span>CUT</span></li>
-        <li><a href="img/full/s06_a4_prompt.jpg"><img src="img/sec/s06_a4_prompt.jpg" width="640" height="360" loading="lazy" alt="Slow motion with the prompt: HURRY!!! shake it like you're running"></a><span class="is-prompt">HINT</span></li>
-        <li><a href="img/full/s06_a5_play.jpg"><img src="img/sec/s06_a5_play.jpg" width="640" height="360" loading="lazy" alt="Gameplay: the four kids run up the path, shake meters at MAX"></a><span class="is-play">PLAY ▶</span></li>
-      </ol>
-      <figcaption>FIG. 10 — PROLOGUE: THREE CUTS, ONE HINT, THEN YOU RUN</figcaption>
+    <figure class="span-8 fill reveal">
+      <a class="shot" href="img/full/s02_tv.jpg"><img src="img/sec/s02_tv.jpg" width="1600" height="900" loading="lazy" alt="Four friends in a living room playing in front of a TV, each holding a phone"></a>
+      <figcaption>FIG. 02 — PHOTO — THE TV ONLY DISPLAYS. THE PHONES DO THE REST.</figcaption>
     </figure>
-
-    <figure class="strip span-12 reveal">
-      <p class="strip__title">INTRO &amp; ENDING</p>
-      <ol class="strip__frames">
-        <li><a href="img/full/s06_b1_title.jpg"><img src="img/sec/s06_b1_title.jpg" width="640" height="360" loading="lazy" alt="Stranger Things title card with drifting shards"></a><span>CUT</span></li>
-        <li><a href="img/full/s06_b2_shatter.jpg"><img src="img/sec/s06_b2_shatter.jpg" width="640" height="360" loading="lazy" alt="The title shatters into a storm of shards in front of the rift"></a><span>CUT</span></li>
-        <li><a href="img/full/s06_b3_rift.jpg"><img src="img/sec/s06_b3_rift.jpg" width="640" height="360" loading="lazy" alt="The rift in the Hawkins Lab corridor"></a><span>CUT</span></li>
-        <li><a href="img/full/s06_b4_touch.jpg"><img src="img/sec/s06_b4_touch.jpg" width="640" height="360" loading="lazy" alt="The four kids face the rift: TOUCH THE RIFT, tap the rift on your phone"></a><span class="is-prompt">HINT</span></li>
-        <li><a href="img/full/s06_b5_shattered.jpg"><img src="img/sec/s06_b5_shattered.jpg" width="640" height="360" loading="lazy" alt="SHATTERED DIMENSION! title over cracked glass"></a><span>CUT</span></li>
-      </ol>
-      <figcaption>FIG. 11 — THE TITLE SHATTERS INTO THE RIFT; TOUCHING THE RIFT SHATTERS THE DIMENSION</figcaption>
-    </figure>
-
-    <figure class="span-12 reveal">
-      <a class="shot" href="img/full/s06_bosscam.jpg"><span class="tag">THE ROOT KING</span><img src="img/sec/s06_bosscam.jpg" width="1600" height="900" loading="lazy" alt="Boss camera: the Root King towers over a player with a SHOOT! prompt"></a>
-      <figcaption>FIG. 12 — BOSS CAMERA: THE ROOT KING</figcaption>
+    <figure class="span-4 fill reveal">
+      <a class="shot shot--tall" href="img/full/s02_phone.jpg"><span class="tag">HORSE DERBY</span><img src="img/sec/s02_phone.jpg" width="753" height="941" loading="lazy" alt="A hand holding a phone upright, shaking it to race the horse on the TV"></a>
+      <figcaption>FIG. 03 — TUTORIAL ART — SHAKE THE PHONE, THE HORSE RUNS</figcaption>
     </figure>
   </div>
 </section>
@@ -175,7 +155,7 @@
   </div>
 </section>
 
-<!-- ===== 03 · BRING YOUR OWN DEVICE ===== -->
+<!-- ===== 03 · CINEMA INTO PLAY (antes 01) ===== -->
 <section id="s03" class="section">
   <!-- guirnalda arriba de la sección, en el aire de arriba (no corre el contenido) -->
   <div class="lights lights--top" aria-hidden="true">
@@ -185,23 +165,39 @@
   <div class="wrap grid">
     <div class="col-text col-text--wide reveal">
       <div class="sechead"><span class="num" aria-hidden="true">03</span>
-        <p class="kicker">03 · BYOD</p>
-        <h2>THE CONTROLLER IS ALREADY IN THE ROOM.</h2>
+        <p class="kicker">03 · CUTSCENE + GAMEPLAY</p>
+        <h2>THE CUT ENDS. YOUR HANDS ARE ALREADY MOVING.</h2>
       </div>
     </div>
     <div class="col-side reveal">
-      <p class="lead">Party games die at the controller count. Ours starts from the one device every guest brings: their phone. No pads to buy, pair or charge. The TV, laptop or tablet only displays; all input comes from the phones.</p>
-      <p><strong>Why it fits Netflix:</strong> the audience is already on the couch with a phone in hand. The game opens in the phone's browser, so there is nothing to install before the fun starts.</p>
-      <p><strong>Trade-off:</strong> a phone has no sticks or triggers. We design for it instead of around it: big readable gestures, one-thumb touch, vibration as feedback, and a phone screen that reshapes itself for every game.</p>
+      <p class="lead">It is a Netflix world, so it should feel directed. The prologue opens on a cinematic chase, then drops to slow motion and hands the scene to the players: shake to run. Chapters open with a camera move, the boss gets his own camera, and the ending shatters the screen into the next dimension.</p>
+      <p><strong>Why:</strong> the cut-to-play hand-off is where a viewer becomes a player. We keep cutscenes short and always end them on a prompt.</p>
     </div>
-    <figure class="span-8 fill reveal">
-      <a class="shot" href="img/full/s02_tv.jpg"><img src="img/sec/s02_tv.jpg" width="1600" height="900" loading="lazy" alt="Four friends in a living room playing in front of a TV, each holding a phone"></a>
-      <figcaption>FIG. 02 — PHOTO — THE TV ONLY DISPLAYS. THE PHONES DO THE REST.</figcaption>
+
+    <figure class="strip span-12 reveal">
+      <p class="strip__title">PROLOGUE</p>
+      <ol class="strip__frames">
+        <li><a href="img/full/s06_a1_cut.jpg"><img src="img/sec/s06_a1_cut.jpg" width="640" height="360" loading="lazy" alt="Low angle: three Demogorgons on the forest path"></a><span>CUT</span></li>
+        <li><a href="img/full/s06_a2_cut.jpg"><img src="img/sec/s06_a2_cut.jpg" width="640" height="360" loading="lazy" alt="Letterboxed shot: the kids run toward the camera, creatures behind"></a><span>CUT</span></li>
+        <li><a href="img/full/s06_a3_cut.jpg"><img src="img/sec/s06_a3_cut.jpg" width="640" height="360" loading="lazy" alt="Letterboxed wide shot: four kids running, Demogorgons chasing"></a><span>CUT</span></li>
+        <li><a href="img/full/s06_a4_prompt.jpg"><img src="img/sec/s06_a4_prompt.jpg" width="640" height="360" loading="lazy" alt="Slow motion with the prompt: HURRY!!! shake it like you're running"></a><span class="is-prompt">HINT</span></li>
+        <li><a href="img/full/s06_a5_play.jpg"><img src="img/sec/s06_a5_play.jpg" width="640" height="360" loading="lazy" alt="Gameplay: the four kids run up the path, shake meters at MAX"></a><span class="is-play">PLAY ▶</span></li>
+      </ol>
+      <figcaption>FIG. 10 — PROLOGUE: THREE CUTS, ONE HINT, THEN YOU RUN</figcaption>
     </figure>
-    <figure class="span-4 fill reveal">
-      <a class="shot shot--tall" href="img/full/s02_phone.jpg"><span class="tag">TORCH MODE</span><img src="img/sec/s02_phone.jpg" width="753" height="941" loading="lazy" alt="A hand holding a phone that shows the real torch controller: HOLD DOWN to burn"></a>
-      <figcaption>FIG. 03 — COMPOSITE — REAL PHONE UI ON PHOTO</figcaption>
+
+    <figure class="strip span-12 reveal">
+      <p class="strip__title">INTRO &amp; ENDING</p>
+      <ol class="strip__frames">
+        <li><a href="img/full/s06_b1_title.jpg"><img src="img/sec/s06_b1_title.jpg" width="640" height="360" loading="lazy" alt="Stranger Things title card with drifting shards"></a><span>CUT</span></li>
+        <li><a href="img/full/s06_b2_shatter.jpg"><img src="img/sec/s06_b2_shatter.jpg" width="640" height="360" loading="lazy" alt="The title shatters into a storm of shards in front of the rift"></a><span>CUT</span></li>
+        <li><a href="img/full/s06_b3_rift.jpg"><img src="img/sec/s06_b3_rift.jpg" width="640" height="360" loading="lazy" alt="The rift in the Hawkins Lab corridor"></a><span>CUT</span></li>
+        <li><a href="img/full/s06_b4_touch.jpg"><img src="img/sec/s06_b4_touch.jpg" width="640" height="360" loading="lazy" alt="The four kids face the rift: TOUCH THE RIFT, tap the rift on your phone"></a><span class="is-prompt">HINT</span></li>
+        <li><a href="img/full/s06_b5_shattered.jpg"><img src="img/sec/s06_b5_shattered.jpg" width="640" height="360" loading="lazy" alt="SHATTERED DIMENSION! title over cracked glass"></a><span>CUT</span></li>
+      </ol>
+      <figcaption>FIG. 11 — THE TITLE SHATTERS INTO THE RIFT; TOUCHING THE RIFT SHATTERS THE DIMENSION</figcaption>
     </figure>
+
   </div>
 </section>
 
@@ -232,8 +228,8 @@
       <li><span class="steps__n">03</span><h3>PLAY</h3><p>Your phone turns into the controller for whatever game is next.</p></li>
     </ol>
     <figure class="span-8 reveal">
-      <div class="tv"><a class="tv__screen" href="img/full/s03_hub_qr.jpg"><img src="img/sec/s03_hub_qr.jpg" width="1600" height="900" loading="lazy" alt="The hub screen: Inside the Strangeverse logo and four QR codes, one per player"></a></div>
-      <figcaption>FIG. 05 — HUB SCREEN: ONE QR PER PLAYER (CAPTURE; QR CODES AND CURRENT NETFLIX GAMES LOGO COMPOSITED)</figcaption>
+      <div class="tv"><a class="tv__screen" href="img/full/s03_hub_qr.jpg"><img src="img/sec/s03_hub_qr.jpg" width="1600" height="900" loading="lazy" alt="The hub screen: the Inside the Strangeverse neon logo, Where dimensions get strange, and four QR codes, one per player"></a></div>
+      <figcaption>FIG. 05 — HUB SCREEN: ONE QR PER PLAYER (CAPTURE; SAMPLE QR CODES COMPOSITED)</figcaption>
     </figure>
     <figure class="span-4 align-start reveal">
       <a class="shot" href="img/full/s03_pause.jpg"><span class="tag">PAUSE — JOIN OR RECONNECT</span><img src="img/sec/s03_pause.jpg" width="1200" height="675" loading="lazy" alt="Pause menu over the bike race with four QR codes under it: join or reconnect"></a>
@@ -277,7 +273,7 @@
         <h3>AIM &amp; HOLD</h3><p class="gesture__hand">Point the phone like a torch and hold to burn.</p><span class="chip">PROLOGUE</span></li>
       <li class="gesture reveal"><a class="shot" href="img/full/s04_g3_push.jpg"><img src="img/sec/s04_g3_push.jpg" width="800" height="450" loading="lazy" alt="Prompt: PUSH! Shove your phone forward hard, like pushing a door open"></a>
         <h3>PUSH</h3><p class="gesture__hand">Shove the phone forward to force the gate.</p><span class="chip">PROLOGUE</span></li>
-      <li class="gesture reveal"><a class="shot" href="img/full/s04_g4_wheelie.jpg"><img src="img/sec/s04_g4_wheelie.jpg" width="800" height="450" loading="lazy" alt="Prompt: JUMP! Flick your phone up to pop a wheelie"></a>
+      <li class="gesture reveal"><a class="shot" href="img/full/s04_g4_wheelie.jpg"><img src="img/sec/s04_g4_wheelie.jpg" width="800" height="450" loading="lazy" alt="Tutorial card: JUMP! Flick your phone up to pop a wheelie and jump the log, with a photo of the move and a slow-motion preview of the riders"></a>
         <h3>FLICK UP</h3><p class="gesture__hand">Hold it like handlebars. Flick up to pop a wheelie.</p><span class="chip">BIKE CHASE</span></li>
       <li class="gesture reveal"><a class="shot" href="img/full/s04_g5_pistol.jpg"><img src="img/sec/s04_g5_pistol.jpg" width="800" height="450" loading="lazy" alt="Last Stand intro: hold your phone like a pistol, top of the phone points at the TV"></a>
         <h3>POINT &amp; FLICK</h3><p class="gesture__hand">Hold it like a pistol. Flick your wrist to fire.</p><span class="chip">LAST STAND</span></li>
@@ -315,8 +311,8 @@
     </div>
   </div>
   <figure class="bleed reveal">
-    <a class="bleed__img" href="img/full/s05_overworld.jpg"><img src="img/sec/s05_overworld.jpg" width="1920" height="1080" loading="lazy" alt="Pixel-art overworld map of Hawkins, Indiana 1985, with the stops from the bike chase to the Root King"></a>
-    <figcaption class="wrap">FIG. 08 — OVERWORLD: FROM THE BIKE CHASE TO THE ROOT KING (EARLIER BUILD; THE KERMESSE NOW SITS ON A BONUS DETOUR)</figcaption>
+    <a class="bleed__img" href="img/full/s05_overworld.jpg"><img src="img/sec/s05_overworld.jpg" width="1920" height="1080" loading="lazy" alt="Pixel-art overworld map of Hawkins, Indiana 1985: the stops from the Bike Chase to the Root King, the shop in the middle, the Kermesse on a detour and a locked storm cloud"></a>
+    <figcaption class="wrap">FIG. 08 — OVERWORLD: FROM THE BIKE CHASE TO THE ROOT KING, THE SHOP IN THE MIDDLE, THE KERMESSE ON A BONUS DETOUR AND A LOCKED LEVEL</figcaption>
   </figure>
   <div class="wrap grid">
     <ol class="route span-12 reveal" aria-label="The run, in order">
@@ -368,11 +364,11 @@
 
     <!-- game grid: index / title / pitch / PHONE: line -->
     <ul class="games span-12">
-      <li class="game reveal"><a class="shot" href="img/full/s07_01_bike.jpg"><img src="img/sec/s07_01_bike.jpg" width="800" height="450" loading="lazy" alt="Bike chase: four riders on a forest road, P1 to P4 positions"></a>
+      <li class="game reveal"><a class="shot" href="img/full/s07_01_bike.jpg"><img src="img/sec/s07_01_bike.jpg" width="800" height="450" loading="lazy" alt="Bike Chase: P1 GOT CAUGHT! as anime speed lines rush past the rider"></a>
         <span class="game__i">01</span><h3>BIKE CHASE</h3><p>Race the swarm out of the woods.</p><p class="game__phone">PHONE: handlebars; thumbs pedal, tilt steers, flick up to jump.</p></li>
       <li class="game reveal"><a class="shot" href="img/full/s07_02_prologue.jpg"><img src="img/sec/s07_02_prologue.jpg" width="800" height="450" loading="lazy" alt="Prologue: the kids run up the path, a Demogorgon close behind"></a>
         <span class="game__i">02</span><h3>PROLOGUE</h3><p>Run, climb and burn your way to the lab gate.</p><p class="game__phone">PHONE: shake, pull-up, torch, push.</p></li>
-      <li class="game reveal"><a class="shot" href="img/full/s07_04_laststand.jpg"><img src="img/sec/s07_04_laststand.jpg" width="800" height="450" loading="lazy" alt="Last Stand: a creature bursts out of a hole, target ring around it"></a>
+      <li class="game reveal"><a class="shot" href="img/full/s07_04_laststand.jpg"><img src="img/sec/s07_04_laststand.jpg" width="800" height="450" loading="lazy" alt="Last Stand: SHOOT IT! A creature bursts out of a hole inside the target ring, P1 on a 5 streak"></a>
         <span class="game__i">03</span><h3>LAST STAND</h3><p>Hold the line with Hopper's revolver.</p><p class="game__phone">PHONE: a pistol; flick to fire, snap down to reload.</p></li>
       <li class="game reveal"><a class="shot" href="img/full/s07_05_cerebro.jpg"><img src="img/sec/s07_05_cerebro.jpg" width="800" height="450" loading="lazy" alt="Cerebro: three signal channels, players matching the waveform"></a>
         <span class="game__i">04</span><h3>CEREBRO</h3><p>Ride the signal together and decode the message.</p><p class="game__phone">PHONE: tilt and roll to match the wave.</p></li>
@@ -425,8 +421,8 @@
   </div>
   <div class="wrap grid">
     <div class="verse__logo span-12 reveal">
-      <img src="img/logo/hub_stranger.png" width="1021" height="360" loading="lazy" alt="Inside the Strangeverse">
-      <img class="verse__tag" src="img/logo/hub_stranger_tag.png" width="1200" height="146" loading="lazy" alt="Where dimensions get strange">
+      <img src="img/logo/hub_stranger_neon.webp" width="1100" height="385" loading="lazy" alt="Inside the Strangeverse">
+      <img class="verse__tag" src="img/logo/hub_stranger_tag_roots.webp" width="1200" height="202" loading="lazy" alt="Where dimensions get strange">
     </div>
     <div class="col-text col-text--wide reveal">
       <div class="sechead"><span class="num" aria-hidden="true">08</span>
@@ -440,13 +436,13 @@
       <p class="ask"><strong>What we are asking for:</strong> a conversation about which door to open second.</p>
     </div>
     <figure class="span-12 verse__tv reveal">
-      <div class="tv tv--glow"><a class="tv__screen" href="img/full/s08_hub.jpg"><img src="img/sec/s08_hub.jpg" width="1600" height="900" loading="lazy" alt="The hub carousel with Narnia centred, Squid Game and Charlie and the Chocolate Factory on either side"></a></div>
-      <figcaption>FIG. 14 — HUB CAROUSEL: SWIPE BETWEEN DIMENSIONS ON THE PHONE (CAPTURE; QR CODES AND CURRENT NETFLIX GAMES LOGO COMPOSITED)</figcaption>
+      <div class="tv tv--glow"><a class="tv__screen" href="img/full/s08_hub.jpg"><img src="img/sec/s08_hub.jpg" width="1600" height="900" loading="lazy" alt="The hub carousel with Narnia centred and marked COMING SOON, Squid Game and Charlie and the Chocolate Factory on either side"></a></div>
+      <figcaption>FIG. 14 — HUB CAROUSEL: SWIPE BETWEEN DIMENSIONS ON THE PHONE (CAPTURE; SAMPLE QR CODES COMPOSITED)</figcaption>
     </figure>
 
     <!-- dimension cards: grey logo, colour on hover; status chip is plain text -->
     <ul class="dims span-12 reveal">
-      <li class="dim is-live"><div class="dim__logo"><img src="img/logo/hub_stranger.png" width="1021" height="360" loading="lazy" alt="Stranger Things: Inside the Strangeverse"></div>
+      <li class="dim is-live"><div class="dim__logo"><img src="img/logo/hub_stranger_neon.webp" width="1100" height="385" loading="lazy" alt="Stranger Things: Inside the Strangeverse"></div>
         <span class="status status--live">PLAYABLE</span></li>
       <li class="dim" tabindex="0"><div class="dim__logo"><img class="grey" src="img/logo/hub_squid_grey.png" width="800" height="438" loading="lazy" alt="Squid Game"><img class="colour" src="img/logo/hub_squid.png" width="800" height="438" loading="lazy" alt=""></div>
         <span class="status status--soon">COMING SOON</span></li>
@@ -485,18 +481,69 @@
     </div>
     <div class="col-side reveal">
       <p class="lead">A party game gets played again when there is something to come back for. Every player keeps a profile under the name they type on the phone: points, what they bought and what they are wearing. Come back another night, or join halfway through a run, type the same name and pick up where you left off.</p>
-      <p><strong>The shop:</strong> when the run ends, a shop opens in the middle of the Hawkins map. Each player spends their own points on pixel-art accessories for their kid: binoculars, a walkie-talkie, a cap, a special jacket, a Hellfire Club tee, a bandana, a backpack, glasses.</p>
-      <p><strong>The wardrobe:</strong> from the same menu you put things on or take them off, one per slot (head, face, body, back, hand), or go back to the original outfit. Your kid stands on the TV, big, and you turn them around from the phone to see the whole look. Whatever you bought is yours, whichever kid you play.</p>
-      <p><strong>The walkman:</strong> unlock it somewhere in the run and the shop starts selling cassettes. Every tape you own can play on the main menu, on top of the ones you find hidden in the games and in the listening spot by the Kermesse.</p>
+      <p>Three places on the map give the party a reason to leave the main road, and one shop gives every point a place to go: the <strong>Kermesse</strong>, the <strong>locked level</strong> and the <strong>Starcourt Shop</strong>. At the top of the shelf waits the <strong>walkman</strong>.</p>
       <p><strong>The art gallery:</strong> somewhere along the way the party unlocks a gallery, shown on the map as a pixel-art easel. Inside: sketches, character art, boards and maps from the making of the game. New pieces are added as the run goes on, and some are collectibles hidden in the games: posters, movie bills, comic covers and other '80s memorabilia, always nodding to the pop culture of the era, the same way the series does. You pick them up along the way, they go up on the gallery walls, and you can come back and look at them any time.</p>
       <p><strong>Where they hide:</strong> each game hides one or two, tied to what you already do in it. In the Bike Chase one shows up at a hard moment and you have to pop a wheelie off a ramp to grab it in the air; at the Kermesse they are the rare prizes; in Last Stand you shoot something in the background that is not a monster. The gallery reads like a sticker album with empty slots and a small hint for each, some can be bought in the shop, duplicates sell for points, and players can trade with each other from the phone.</p>
     </div>
+    <!-- STARCOURT SHOP: la tienda 3D (ShopStage.cpp / RunnerShop.cpp / StrangeShop.cpp); captura -shoptest con 4 jugadores -->
+    <figure class="span-12 reveal">
+      <a class="shot" href="img/full/s09_shop.jpg"><span class="tag">STARCOURT SHOP</span><img src="img/sec/s09_shop.jpg" width="1600" height="900" loading="lazy" alt="The Starcourt Shop in 3D: a shelf of nine accessories on the left, four kids on fitting platforms on the right, each wearing what their player picked"></a>
+      <figcaption>FIG. 16 — STARCOURT SHOP: FOUR PLAYERS BROWSE AT ONCE, EACH IN THEIR OWN BOX (TEST MODE CAPTURE)</figcaption>
+    </figure>
+    <div class="shopnotes span-12 reveal">
+      <p class="lead"><strong>The Starcourt Shop.</strong> A 1985 mall store built in 3D, sitting in the middle of the Hawkins map. Points earned in the games are spent here as coins: caps, bandanas, glasses, a walkie-talkie, binoculars, a backpack, a Hellfire Club tee and a letterman jacket, from 150 to 1,200 points.</p>
+      <ul class="shopnotes__list">
+        <li><h3>EVERYONE AT ONCE</h3><p>All players shop at the same time from their phones. Each one takes a different box on the shelf: two players never fight over the same item.</p></li>
+        <li><h3>TRY BEFORE YOU BUY</h3><p>Your kid stands on a fitting platform wearing what you picked. Turn them around from the phone, buy it, take it off, or go back to the original outfit.</p></li>
+        <li><h3>YOUR COLOUR, IN THE GAMES</h3><p>Tees and jackets are dyed in each player's colour, so a new look never hides who is who. What you bought is saved under your name and follows you into the games: The Long Night already draws it on your kid.</p></li>
+      </ul>
+    </div>
+
+    <!-- las otras paradas de la rejugabilidad: kermesse (hecha), nivel bloqueado (en el mapa, contenido a definir), walkman (plan) -->
+    <div class="options span-12">
+      <article class="option reveal">
+        <span class="option__label">BONUS LEVEL · PLAYABLE</span>
+        <a class="shot" href="img/full/s09_kermesse_whack.jpg"><img src="img/sec/s09_kermesse_whack.jpg" width="960" height="540" loading="lazy" alt="Whack-a-Demo at the Kermesse: plush demogorgons pop out of four holes, a red and a blue mallet race to hit them"></a>
+        <h3>THE KERMESSE</h3>
+        <p>A fair hidden in the woods, on a detour off the main road. Six stalls in a row: Balloon Darts, High Striker, Shooting Gallery, Horse Derby, Wooden Labyrinth and Whack-a-Demo. Every stall has a target the whole group must reach or everyone tries again; placings pay points and the fair closes on a podium: KERMESSE CHAMPION.</p>
+        <p class="tradeoff">PHONE: darts, hammer, pistol, gallop, tilt maze, mallet.</p>
+      </article>
+      <article class="option reveal">
+        <span class="option__label">LOCKED LEVEL · ON THE MAP</span>
+        <a class="shot" href="img/full/s09_map_locked.jpg"><img src="img/sec/s09_map_locked.jpg" width="960" height="540" loading="lazy" alt="The Hawkins map: the Starcourt Shop in the middle, the Kermesse fair on the left and a storm cloud with red lightning marked LOCKED on the right"></a>
+        <h3>THE LOCKED LEVEL</h3>
+        <p>A lake on the map hidden under a storm cloud, red lightning inside, marked LOCKED. Once it opens it can be played head-to-head, as a competitive level, or as a place to farm coins for the shop.</p>
+        <p class="tradeoff">ALREADY ON THE MAP; WHAT IS INSIDE IS STILL TO BE DESIGNED.</p>
+      </article>
+      <article class="option option--walkman reveal">
+        <span class="option__label">TOP SHELF · UNLOCKABLE</span>
+        <!-- sin captura todavía: un walkman dibujado en SVG, liviano y con los colores de la página -->
+        <div class="walkman" aria-hidden="true">
+          <svg viewBox="0 0 160 110" width="160" height="110">
+            <rect x="18" y="8" width="124" height="94" rx="8" class="wm-body"/>
+            <rect x="30" y="20" width="100" height="46" rx="4" class="wm-window"/>
+            <circle cx="56" cy="43" r="11" class="wm-reel"/><circle cx="104" cy="43" r="11" class="wm-reel"/>
+            <circle cx="56" cy="43" r="3" class="wm-hub"/><circle cx="104" cy="43" r="3" class="wm-hub"/>
+            <rect x="67" y="38" width="26" height="10" rx="2" class="wm-tape"/>
+            <rect x="30" y="76" width="18" height="14" rx="2" class="wm-key"/><rect x="54" y="76" width="18" height="14" rx="2" class="wm-key"/>
+            <rect x="78" y="76" width="18" height="14" rx="2" class="wm-key wm-key--play"/>
+            <text x="118" y="88" class="wm-label">WM</text>
+          </svg>
+          <span class="walkman__eq"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <h3>THE WALKMAN</h3>
+        <p>The most expensive item in the shop and the hardest to get: out of reach until about three quarters of the run, or close to the end. Buy it and every cassette you collected along the way (hidden in the games, earned on the run, found in the listening spot by the Kermesse) plays back from the main menu.</p>
+        <p class="tradeoff">COMING: THE LONG-TERM GOAL OF THE POINTS LOOP.</p>
+      </article>
+    </div>
+
+    <!-- plan de progresión: de las monedas al walkman -->
     <ol class="steps reveal">
-      <li><span class="steps__n">01</span><h3>PLAY</h3><p>Every game pays out points, per player, saved by name.</p></li>
-      <li><span class="steps__n">02</span><h3>SHOP</h3><p>At the end of the run, spend them on accessories and cassettes.</p></li>
-      <li><span class="steps__n">03</span><h3>WEAR &amp; LISTEN</h3><p>Dress your kid for the next run; play your tapes on the menu.</p></li>
+      <li><span class="steps__n">01</span><h3>PLAY &amp; FARM</h3><p>Every game pays out points, per player, saved by name. The Kermesse and the locked level are where you go for more.</p></li>
+      <li><span class="steps__n">02</span><h3>SHOP &amp; WEAR</h3><p>Spend them at the Starcourt Shop. Your kid wears it in your colour, run after run.</p></li>
+      <li><span class="steps__n">03</span><h3>SAVE FOR THE WALKMAN</h3><p>The last big buy, around three quarters in. Then play back every tape you found.</p></li>
     </ol>
-    <p class="ask span-12 reveal"><strong>Still to decide:</strong> whether points are spent during the run or only at the end, and which moments unlock the walkman, the hidden tapes and the art gallery.</p>
+    <p class="ask span-12 reveal"><strong>Still to decide:</strong> whether points are spent during the run or only at the end, the walkman's price and the exact point where it comes within reach, what the locked level plays like and what opens it, and which moments unlock the hidden tapes and the art gallery.</p>
   </div>
 </section>
 
@@ -504,8 +551,10 @@
 
 <!-- ===== CLOSE / FOOTER ===== -->
 <footer class="close">
+  <!-- divisor neón de raíces: una sola vez, como entrada al cierre (reemplaza el filete de arriba) -->
+  <img class="close__divider" src="img/logo/divider_roots.webp" width="1200" height="223" loading="lazy" alt="" aria-hidden="true">
   <div class="wrap close__inner reveal">
-    <img class="close__logo" src="img/logo/strangeverse.png" width="1040" height="365" loading="lazy" alt="Inside the Strangeverse">
+    <img class="close__logo" src="img/logo/strangeverse_roots.webp" width="1100" height="337" loading="lazy" alt="Inside the Strangeverse">
     <h2 class="close__title">THE PROTOTYPE IS READY TO PLAY. BRING YOUR PHONE.</h2>
     <p class="lead">Live demo available on request — a TV, a Wi-Fi network and up to four phones.</p>
     <!-- EDIT: name / email -->

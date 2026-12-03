@@ -453,7 +453,7 @@ figcaption { color: var(--ash); font-size: var(--fs-caption); letter-spacing: 0.
     linear-gradient(to right, rgba(7, 6, 10, .80) 0%, rgba(7, 6, 10, .40) 45%, rgba(7, 6, 10, .10) 100%),
     radial-gradient(ellipse at 62% 38%, transparent 58%, rgba(0, 0, 0, .55) 100%);
 }
-.hero__logo { width: min(520px, 70vw); margin: 0 0 28px -8px; animation: flicker 1.2s linear 1 both; }
+.hero__logo { width: min(580px, 80vw); margin: 0 0 28px -8px; animation: flicker 1.2s linear 1 both; }
 .hero h1 {
   text-shadow: -1px 0 rgba(255, 45, 63, .6), 1px 0 rgba(94, 159, 176, .45),   /* VHS chromatic split */
                0 2px 24px rgba(7, 6, 10, .85), 0 0 60px rgba(7, 6, 10, .55);   /* local scrim: photo stays bright */
@@ -500,14 +500,48 @@ figcaption { color: var(--ash); font-size: var(--fs-caption); letter-spacing: 0.
 }
 .verse .sechead { margin-top: 24px; }
 .verse__logo img { width: min(640px, 86%); filter: drop-shadow(0 0 30px rgba(255, 45, 63, .35)); }
-.verse__logo .verse__tag { width: min(440px, 70%); filter: none; }
+/* bajada con raíces: más alta que la vieja y el texto ocupa ~3/4 del ancho, por eso va más ancha y pegada al logo */
+.verse__logo .verse__tag { width: min(620px, 94%); margin-top: -8px; filter: none; }
 .verse__tv { max-width: 1040px; justify-self: center; width: 100%; }
 .ask { color: var(--bone); border-left: 2px solid var(--red); padding-left: 16px; }
 
+/* 09 · rejugabilidad: notas del Starcourt Shop (tres columnas con filete de color de jugador) */
+.shopnotes .lead { max-width: 80ch; }
+.shopnotes__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); margin-top: 8px; }
+.shopnotes__list li { border-top: 2px solid var(--p1); padding-top: 14px; }
+.shopnotes__list li:nth-child(2) { border-color: var(--p2); }
+.shopnotes__list li:nth-child(3) { border-color: var(--p4); }
+.shopnotes__list h3 { margin-bottom: 8px; }
+.shopnotes__list p { color: var(--ash); margin: 0; }
+/* walkman: tarjeta sin captura, el ícono va en el lugar de la imagen (mismo 16:9 que las otras) */
+.option--walkman { border-color: var(--amber); box-shadow: 0 0 0 1px rgba(255, 178, 62, .15), 0 0 40px rgba(255, 178, 62, .08); }
+.option--walkman .option__label { color: var(--amber); }
+.walkman { aspect-ratio: 16 / 9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  background: radial-gradient(ellipse at center, rgba(255, 178, 62, .12), transparent 70%), var(--ink); border: 1px dashed var(--line); border-radius: 2px; }
+.walkman svg { width: min(46%, 160px); height: auto; }
+.wm-body { fill: #1F1A24; stroke: var(--amber); stroke-width: 2; }
+.wm-window { fill: var(--void); stroke: var(--line); stroke-width: 2; }
+.wm-reel { fill: none; stroke: var(--bone); stroke-width: 2; stroke-dasharray: 5 3; }
+.wm-hub { fill: var(--red); }
+.wm-tape { fill: var(--crimson); }
+.wm-key { fill: var(--panel); stroke: var(--ash); stroke-width: 1.5; }
+.wm-key--play { stroke: var(--red-glow); }
+.wm-label { font: 700 13px var(--mono); fill: var(--amber); letter-spacing: 1px; }
+/* ecualizador chiquito: barras que suben y bajan (quietas con reduced-motion) */
+.walkman__eq { display: flex; align-items: flex-end; gap: 4px; height: 18px; }
+.walkman__eq i { width: 5px; height: 40%; background: var(--amber); animation: wm-eq 1.1s ease-in-out infinite alternate; }
+.walkman__eq i:nth-child(2) { animation-delay: -.3s; } .walkman__eq i:nth-child(3) { animation-delay: -.7s; background: var(--red-glow); }
+.walkman__eq i:nth-child(4) { animation-delay: -.5s; } .walkman__eq i:nth-child(5) { animation-delay: -.9s; }
+@keyframes wm-eq { from { height: 20%; } to { height: 100%; } }
+@media (prefers-reduced-motion: reduce) { .walkman__eq i { animation: none; height: 60%; } }
+@media (max-width: 900px) { .shopnotes__list { grid-template-columns: 1fr; row-gap: 20px; } }
+
 /* close / footer */
-.close { padding: var(--section-pad) 0 48px; text-align: center; border-top: 1px solid var(--line); }
+.close { padding: 0 0 48px; text-align: center; }
+/* divisor neón arriba del cierre: hace de filete y deja el aire de la sección abajo */
+.close__divider { width: min(680px, 92%); margin: clamp(24px, 4vw, 48px) auto clamp(56px, 7vw, 104px); opacity: .95; }
 .close__inner { display: flex; flex-direction: column; align-items: center; }
-.close__logo { width: min(300px, 60vw); margin-bottom: 40px; }
+.close__logo { width: min(340px, 72vw); margin-bottom: 40px; }
 .close__title { font-size: clamp(1.8rem, 3.6vw, 3rem); max-width: 22ch; margin-bottom: 24px; }
 .close .lead { color: var(--ash); }
 .contact { color: var(--amber); margin-top: 16px; }
