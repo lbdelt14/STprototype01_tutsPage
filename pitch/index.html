@@ -7,10 +7,10 @@
 <title>STRANGEVERSE — Playable Prototype Pitch</title>
 <meta name="description" content="A Stranger Things party game you play with the phone already in your pocket. Playable prototype pitch.">
 <link rel="icon" type="image/png" href="img/ui/favicon.png">
-<link rel="stylesheet" href="css/pitch.css?v=15">
+<link rel="stylesheet" href="css/pitch.css?v=16">
 <!-- marks JS as available so the scroll-reveal hidden state applies only when JS runs -->
 <script>document.documentElement.classList.add('js');</script>
-<script src="js/pitch.js?v=4" defer></script>
+<script src="js/pitch.js?v=5" defer></script>
 </head>
 <body>
 <div id="pwGate" style="position:fixed;inset:0;z-index:99999;background:radial-gradient(ellipse at 50% 38%,#2a0a0e 0%,#0b0709 55%,#050406 100%);display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif"><form id="pwForm" style="display:flex;flex-direction:column;align-items:stretch;gap:14px;width:min(380px,88vw)"><img src="img/logo/strangeverse_neonred2.webp" alt="Inside the Strangeverse" width="1200" height="448" style="width:min(660px,94vw);max-width:none;align-self:center;height:auto;margin-bottom:10px;filter:drop-shadow(0 0 22px rgba(229,9,20,.45))"><span style="text-align:center;color:#ffb23e;font:700 12px/1 ui-monospace,Consolas,monospace;letter-spacing:.28em;margin-bottom:8px">PROTOTYPE PITCH · PRIVATE</span><input id="pwIn" type="password" placeholder="Password" autocomplete="current-password" style="padding:14px;border-radius:8px;border:1px solid #4a2228;background:rgba(20,12,16,.85);color:#fff;font-size:16px;text-align:center;letter-spacing:.1em;outline:none"><button style="padding:14px;border:0;border-radius:8px;background:#e50914;color:#fff;font-weight:900;letter-spacing:.2em;font-size:15px;box-shadow:0 0 24px rgba(229,9,20,.45);cursor:pointer">ENTER</button><span id="pwMsg" style="text-align:center;color:#ff8080;font-size:13px;min-height:16px"></span></form></div><script>(function(){const H="c577df93dec81b8c845eca8aa2c53df33c2844e3afdbb117f05827aefe158e40";const g=document.getElementById("pwGate");async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}try{if(sessionStorage.getItem("pitch_ok")==="1"){g.remove();return;}}catch(e){}document.getElementById("pwForm").onsubmit=async function(e){e.preventDefault();if(await sha(document.getElementById("pwIn").value.trim().toLowerCase())===H){try{sessionStorage.setItem("pitch_ok","1")}catch(e){}g.remove();}else document.getElementById("pwMsg").textContent="Wrong password";};})();</script>
@@ -63,17 +63,15 @@
     <svg class="lights__wire" viewBox="0 0 1600 30" preserveAspectRatio="none"><path d="M0 4 Q50 24 100 4 Q150 24 200 4 Q250 24 300 4 Q350 24 400 4 Q450 24 500 4 Q550 24 600 4 Q650 24 700 4 Q750 24 800 4 Q850 24 900 4 Q950 24 1000 4 Q1050 24 1100 4 Q1150 24 1200 4 Q1250 24 1300 4 Q1350 24 1400 4 Q1450 24 1500 4 Q1550 24 1600 4"/></svg>
     <ul><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul>
   </div>
+  <!-- fondo de la sección: cambia con cada ficha de género (js/pitch.js, punto 4). Dos capas para el fundido; tenue para
+       que el texto se lea. Sin ficha elegida queda la primera imagen muy apagada -->
+  <div class="idea__bg" aria-hidden="true"><img class="idea__bgimg" alt=""><img class="idea__bgimg" alt=""></div>
   <div class="wrap grid">
-    <div class="col-text reveal">
+    <div class="col-text col-text--wide reveal">
       <div class="sechead">
         <p class="kicker">THE IDEA</p>
         <h2>ONE STORY. EVERY ERA OF GAMES.</h2>
       </div>
-      <!-- recuadro de vista previa de los chips de géneros (lo maneja js/pitch.js) -->
-      <figure class="idea__peek" aria-live="polite">
-        <div class="idea__frame"><img alt="" hidden><span class="idea__hint">HOVER A GENRE TO SEE IT</span></div>
-        <figcaption></figcaption>
-      </figure>
     </div>
     <div class="col-side reveal">
       <p class="lead">Our proposal is a spin-off story of the series, alongside the animated season <em>Stranger Things: Tales from '85</em>. As the story unfolds, it links one game to the next: every rift opens onto a different kind of game from a different era of play.</p>
@@ -81,10 +79,11 @@
       <p><strong>Co-op and competitive:</strong> the party plays every game together, but every game is also scored. Friends team up to beat the world and compete for the top spot while the story moves forward.</p>
       <p><strong>Points that buy things:</strong> every game pays out points, and they add up to each player's final score. That score is also a currency for props: spent along the run or at the end of it (when exactly is still to be decided). See <a href="#s10">Replayability</a>.</p>
       <ul class="chips idea__eras" aria-label="Kinds of games">
-        <!-- al pasar el mouse (o tocar / enfocar) cada chip muestra su imagen en el recuadro de la izquierda:
-             data-peek = imagen, data-cap = texto. Para usar otra referencia, cambiar data-peek -->
-        <li tabindex="0" data-peek="img/sec/s05_overworld.jpg" data-cap="A map you ride between games: our pixel-art Hawkins.">8-BIT OVERWORLD</li><li tabindex="0" data-peek="img/sec/s07_04_laststand.jpg" data-cap="Point and shoot at the screen: Last Stand, with the phone as the pistol.">LIGHT-GUN ARCADE</li><li tabindex="0" data-peek="img/sec/s07_05_cerebro.jpg" data-cap="Tune and match signals together: Cerebro.">RADIO PUZZLE</li><li tabindex="0" data-peek="img/sec/s07_03b_derby.jpg" data-cap="Fair stalls, one gesture each: the Kermesse horse derby.">CARNIVAL GAMES</li><li tabindex="0" data-peek="img/sec/s07_ln_boss.jpg" data-cap="Auto-attack, move with one thumb, outlast the waves: The Long Night.">HORDE SURVIVOR</li><li tabindex="0" data-peek="img/sec/s04_finisher.jpg" data-cap="Four players, four gestures, one beat: The Root King.">BOSS FIGHT</li>
+        <!-- al pasar el mouse (o tocar / enfocar) cada chip pone su imagen de fondo en toda la sección:
+             data-peek = imagen, data-cap = texto de abajo. Para usar otra referencia, cambiar data-peek -->
+        <li tabindex="0" data-peek="img/sec/idea_overworld.jpg" data-cap="A map you ride between games: our pixel-art Hawkins.">8-BIT OVERWORLD</li><li tabindex="0" data-peek="img/sec/idea_lightgun.jpg" data-cap="Point and shoot at the screen: Last Stand, with the phone as the pistol.">LIGHT-GUN ARCADE</li><li tabindex="0" data-peek="img/sec/idea_radio.jpg" data-cap="Tune and match signals together: Cerebro.">RADIO PUZZLE</li><li tabindex="0" data-peek="img/sec/idea_carnival.jpg" data-cap="Fair stalls, one gesture each: whack-a-demo at the Kermesse.">CARNIVAL GAMES</li><li tabindex="0" data-peek="img/sec/idea_survivor.jpg" data-cap="Auto-attack, move with one thumb, outlast the waves: The Long Night.">HORDE SURVIVOR</li><li tabindex="0" data-peek="img/sec/idea_boss.jpg" data-cap="Four players, four gestures, one beat: The Root King.">BOSS FIGHT</li>
       </ul>
+      <p class="idea__cap" aria-live="polite"><span class="idea__hint">HOVER OR TAP A GENRE: THE BACKGROUND SHOWS IT</span></p>
       <!-- clásicos que homenajeamos (referencia de qué tipo de juego es cada uno) -->
       <p class="idea__refs"><span>Nods to the classics:</span> Super Mario Bros. 3 (the world map), Time Crisis (light-gun), Binary Land (mirrored mazes), WarioWare and Mario Party (fair games), Vampire Survivors (horde survival), Punch-Out!! (the boss fight).</p>
     </div>

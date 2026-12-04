@@ -656,21 +656,32 @@ html.js .reveal.in { opacity: 1; transform: none; }
 .idea__eras li:hover, .idea__eras li:focus-visible, .idea__eras li.is-on {
   background: rgba(255, 178, 62, .14); border-color: var(--amber); color: var(--bone); outline: none;
 }
-.idea__peek { margin: 36px 0 0; max-width: 480px; }
-/* en pantallas anchas la imagen crece hacia el hueco del medio (queda alineada con el título), sin tocar título ni texto */
-/* ocupa también la columna vacía 6 (deja un gutter antes del texto); el margen izquierdo queda igual que en todas las páginas */
-@media (min-width: 901px) { .idea__peek { max-width: none; width: calc(120% - var(--gutter) * 0.8); } .idea__frame { aspect-ratio: 16 / 10; } }
-.idea__frame {
-  position: relative; aspect-ratio: 16 / 9; overflow: hidden;
-  border: 1px solid var(--line); border-left: 2px solid var(--amber); background: var(--panel);
-  display: grid; place-items: center;
-}
-.idea__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .25s; }
-.idea__frame img.is-in { opacity: 1; }
+/* fondo que cambia con las fichas (antes era un recuadro a la izquierda: ver Backups/pitch_idea_recuadro_v01_bkup).
+   Dos imágenes apiladas para el fundido; apagadas (oscuras y algo desaturadas) y con un velo que se cierra hacia los
+   bordes y hacia la columna del texto, para que se lea */
+.idea { position: relative; overflow: hidden; isolation: isolate; }
+.idea__bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.idea__bgimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0;
+  filter: saturate(.85) brightness(.78); transform: scale(1.03); transition: opacity .6s ease, transform 6s ease-out; }
+.idea__bgimg.is-in { opacity: .62; transform: scale(1); }
+.idea.is-idle .idea__bgimg.is-in { opacity: .2; }          /* sin ficha elegida: la primera, muy tenue */
+.idea__bg::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(7, 6, 10, .4) 0%, rgba(7, 6, 10, .15) 42%, rgba(7, 6, 10, .74) 60%, rgba(7, 6, 10, .8) 100%),
+              linear-gradient(180deg, var(--void) 0%, transparent 18%, transparent 78%, var(--void) 100%),
+              radial-gradient(ellipse 85% 75% at 30% 50%, transparent 40%, rgba(7, 6, 10, .7) 100%); }
+.idea .sechead h2 { text-shadow: 0 2px 24px rgba(7, 6, 10, .9); }
+.idea__cap { margin: 14px 0 0; min-height: 2.6em; color: var(--ash); font-family: var(--mono); font-size: var(--fs-caption);
+  letter-spacing: .12em; text-transform: uppercase; }
+.idea__cap b { color: var(--amber); font-weight: 400; }
 .idea__hint { color: var(--ash); font-family: var(--mono); font-size: .6875rem; letter-spacing: .16em; }
-.idea__peek figcaption { min-height: 2.6em; }
-
-/* debajo de los géneros: los clásicos que homenajeamos */
+@media (max-width: 900px) {
+  /* en el celu la sección es muy alta: el fondo va en una franja abajo, detrás de las fichas (si no, el "cover" lo agranda tanto
+     que no se entiende); se funde hacia arriba y el texto ocupa todo el ancho con velo parejo */
+  .idea__bg { top: auto; height: min(560px, 75vw + 260px); }
+  .idea__bg::after { background: linear-gradient(180deg, var(--void) 0%, rgba(7, 6, 10, .6) 30%, rgba(7, 6, 10, .62) 75%, var(--void) 100%); }
+  .idea__bgimg.is-in { opacity: .55; }
+}
+@media (prefers-reduced-motion: reduce) { .idea__bgimg { transition: none; transform: none; } }
 .idea__refs { margin-top: 18px; max-width: 62ch; color: var(--ash); font-size: 0.875rem; line-height: 1.6; }
 .idea__refs span { color: var(--amber); font-family: var(--mono, monospace); font-size: 0.6875rem; letter-spacing: .14em; text-transform: uppercase; margin-right: 6px; }
 

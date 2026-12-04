@@ -66,29 +66,46 @@
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   document.querySelectorAll('main section[id]').forEach(function (s) { spy.observe(s); });
-  // 4) THE IDEA: cada chip de género muestra su imagen en el recuadro (mouse, foco o toque)
-  var peek = document.querySelector('.idea__peek');
-  if (peek) {
-    var pImg = peek.querySelector('img'), pCap = peek.querySelector('figcaption'), pHint = peek.querySelector('.idea__hint');
-    var chipsP = document.querySelectorAll('.idea__eras li[data-peek]');
+  // 4) THE IDEA: cada ficha de género pone su imagen de FONDO en toda la sección (mouse, foco o toque), con fundido entre
+  //    dos capas. Sin ficha elegida (al salir de las fichas) queda la primera imagen muy tenue (.is-idle).
+  //    La versión anterior (recuadro a la izquierda) está en Backups/pitch_idea_recuadro_v01_bkup.
+  var idea = document.querySelector('.idea');
+  var bgs = idea ? idea.querySelectorAll('.idea__bgimg') : [];
+  var chipsP = document.querySelectorAll('.idea__eras li[data-peek]');
+  if (idea && bgs.length === 2 && chipsP.length) {
+    var cap = idea.querySelector('.idea__cap'), hint = cap ? cap.innerHTML : '';
+    var top = 0, curSrc = '';
+    var pre = false;   // precarga de los 6 fondos recién cuando el mouse/dedo llega a las fichas (página liviana)
+    function preload() { if (pre) return; pre = true; chipsP.forEach(function (li) { var i = new Image(); i.src = li.getAttribute('data-peek'); }); }
+    function setBg(src) {
+      if (src === curSrc) return;
+      curSrc = src;
+      var next = bgs[1 - top];
+      next.onload = function () { next.classList.add('is-in'); bgs[top].classList.remove('is-in'); top = 1 - top; };
+      next.src = src;
+    }
     function show(li) {
       chipsP.forEach(function (c) { c.classList.toggle('is-on', c === li); });
-      pImg.classList.remove('is-in');
-      pImg.hidden = false;
-      pImg.alt = li.textContent;
-      pImg.onload = function () { pImg.classList.add('is-in'); };
-      pImg.src = li.getAttribute('data-peek');
-      if (pImg.complete) pImg.classList.add('is-in');
-      pCap.textContent = li.textContent + ' — ' + li.getAttribute('data-cap');
-      if (pHint) pHint.hidden = true;
+      idea.classList.remove('is-idle');
+      setBg(li.getAttribute('data-peek'));
+      if (cap) cap.innerHTML = '<b>' + li.textContent + '</b> — ' + li.getAttribute('data-cap');
+    }
+    function idle() {
+      chipsP.forEach(function (c) { c.classList.remove('is-on'); });
+      idea.classList.add('is-idle');
+      setBg(chipsP[0].getAttribute('data-peek'));
+      if (cap) cap.innerHTML = hint;
     }
     chipsP.forEach(function (li) {
       li.addEventListener('mouseenter', function () { show(li); });
       li.addEventListener('focus', function () { show(li); });
-      li.addEventListener('click', function () { show(li); });
+      // en el celu no hay hover: tocar elige; tocar la misma otra vez vuelve al fondo tenue
+      li.addEventListener('click', function () { if (li.classList.contains('is-on') && !matchMedia('(hover: hover)').matches) idle(); else show(li); });
     });
-    // siempre hay uno elegido: arranca con el primero y queda el último que se pasó con el mouse
-    if (chipsP.length) show(chipsP[0]);
+    var list = idea.querySelector('.idea__eras');
+    if (list) { list.addEventListener('pointerenter', preload); list.addEventListener('touchstart', preload, { passive: true }); list.addEventListener('focusin', preload); }
+    if (list) list.addEventListener('mouseleave', function () { if (matchMedia('(hover: hover)').matches) idle(); });
+    idle();
   }
   // 5) 04 · QR JOIN: el nombre se escribe letra por letra (img[data-frames]); se queda un rato en el último cuadro y vuelve
   //    a empezar. Con reduced-motion queda fijo el último (el src del HTML).
