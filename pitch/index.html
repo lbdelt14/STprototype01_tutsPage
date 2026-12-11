@@ -13,7 +13,7 @@
 <script src="js/pitch.js?v=5" defer></script>
 </head>
 <body>
-<div id="pwGate" style="position:fixed;inset:0;z-index:99999;background:#07050a;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif"><div style="position:relative;width:min(100vw,177.7vh);aspect-ratio:1672/941;container-type:inline-size"><div style="position:absolute;left:37.6%;top:17.4%;width:36.8%;height:52.8%;border-radius:7%/9%;background:radial-gradient(ellipse at 50% 45%,#16121c 0%,#050407 75%);overflow:hidden"></div><img src="img/ui/tele_room.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"><div style="position:absolute;left:37.6%;top:17.4%;width:36.8%;height:52.8%;border-radius:7%/9%;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);box-shadow:inset 0 0 6cqw rgba(0,0,0,.85)"></div><form id="pwForm" style="position:absolute;left:39.5%;top:19.5%;width:33%;height:48.5%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1cqw"><img src="img/logo/strangeverse_vines.webp" alt="Into the Strangeverse" width="1200" height="491" style="width:88%;height:auto;filter:drop-shadow(0 0 1.2cqw rgba(170,60,255,.4))"><span style="color:#ffb23e;font:700 0.85cqw/1 ui-monospace,Consolas,monospace;letter-spacing:.28em;margin:.3cqw 0">PROTOTYPE PITCH · PRIVATE</span><input id="pwIn" type="password" placeholder="Password" autocomplete="current-password" style="width:62%;box-sizing:border-box;padding:.8cqw;border-radius:.5cqw;border:1px solid #4a2a5a;background:rgba(10,8,14,.9);color:#fff;font-size:max(16px,1.1cqw);text-align:center;letter-spacing:.1em;outline:none"><button style="width:62%;padding:.8cqw;border:0;border-radius:.5cqw;background:#e50914;color:#fff;font-weight:900;letter-spacing:.2em;font-size:max(14px,1cqw);box-shadow:0 0 1.5cqw rgba(229,9,20,.5);cursor:pointer">ENTER</button><span id="pwMsg" style="color:#ff8080;font-size:max(12px,.9cqw);min-height:1cqw"></span></form></div></div><script>(function(){const H="c577df93dec81b8c845eca8aa2c53df33c2844e3afdbb117f05827aefe158e40";const g=document.getElementById("pwGate");async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}try{if(sessionStorage.getItem("pitch_ok")==="1"){g.remove();return;}}catch(e){}document.getElementById("pwForm").onsubmit=async function(e){e.preventDefault();if(await sha(document.getElementById("pwIn").value.trim().toLowerCase())===H){try{sessionStorage.setItem("pitch_ok","1")}catch(e){}g.remove();}else document.getElementById("pwMsg").textContent="Wrong password";};})();</script>
+<div id="pwGate" style="position:fixed;inset:0;z-index:99999;background:#07050a;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif"><div style="position:relative;width:min(100vw,177.7vh);aspect-ratio:1672/941;container-type:inline-size"><div style="position:absolute;left:37.6%;top:17.4%;width:36.8%;height:52.8%;border-radius:7%/9%;background:radial-gradient(ellipse at 50% 45%,#16121c 0%,#050407 75%);overflow:hidden"></div><img src="img/ui/tele_room.webp?v=5" alt="" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"><div style="position:absolute;left:37.6%;top:17.4%;width:36.8%;height:52.8%;border-radius:7%/9%;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);box-shadow:inset 0 0 6cqw rgba(0,0,0,.85)"></div><form id="pwForm" style="position:absolute;left:39.5%;top:19.5%;width:33%;height:48.5%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1cqw"><img src="img/logo/strangeverse_vines.webp?v=5" alt="Into the Strangeverse" width="1200" height="491" style="width:88%;height:auto;filter:drop-shadow(0 0 1.2cqw rgba(170,60,255,.4))"><span style="color:#ffb23e;font:700 0.85cqw/1 ui-monospace,Consolas,monospace;letter-spacing:.28em;margin:.3cqw 0">PROTOTYPE PITCH · PRIVATE</span><input id="pwIn" type="password" placeholder="Password" autocomplete="current-password" style="width:62%;box-sizing:border-box;padding:.8cqw;border-radius:.5cqw;border:1px solid #4a2a5a;background:rgba(10,8,14,.9);color:#fff;font-size:max(16px,1.1cqw);text-align:center;letter-spacing:.1em;outline:none"><button style="width:62%;padding:.8cqw;border:0;border-radius:.5cqw;background:#e50914;color:#fff;font-weight:900;letter-spacing:.2em;font-size:max(14px,1cqw);box-shadow:0 0 1.5cqw rgba(229,9,20,.5);cursor:pointer">ENTER</button><span id="pwMsg" style="color:#ff8080;font-size:max(12px,.9cqw);min-height:1cqw"></span></form></div></div><script>(function(){const H="c577df93dec81b8c845eca8aa2c53df33c2844e3afdbb117f05827aefe158e40";const g=document.getElementById("pwGate");async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}try{if(sessionStorage.getItem("pitch_ok")==="1"){g.remove();return;}}catch(e){}document.getElementById("pwForm").onsubmit=async function(e){e.preventDefault();if(await sha(document.getElementById("pwIn").value.trim().toLowerCase())===H){try{sessionStorage.setItem("pitch_ok","1")}catch(e){}g.remove();}else document.getElementById("pwMsg").textContent="Wrong password";};})();</script>
 
 
 <!-- ===== TOP BAR ===== -->
@@ -45,7 +45,7 @@
   </a>
   <div class="hero__vhs">REC <span class="rec">●</span> PROTOTYPE BUILD — UE 5.6</div>
   <div class="wrap hero__content">
-    <img class="hero__logo" src="img/logo/strangeverse_vines.webp" width="1200" height="491" alt="Into the Strangeverse: where dimensions get strange">
+    <img class="hero__logo" src="img/logo/strangeverse_vines.webp?v=5" width="1200" height="491" alt="Into the Strangeverse: where dimensions get strange">
     <p class="kicker">PLAYABLE PROTOTYPE — PROPOSAL FOR NETFLIX GAMES</p>
     <h1 class="byod" aria-label="Bring your own device"><span><b>B</b>RING</span> <span><b>Y</b>OUR</span> <span><b>O</b>WN</span> <span><b>D</b>EVICE.</span></h1>
     <p class="lead hero__sub">A Stranger Things party game you play with the phone already in your pocket. Scan the code on the TV, the Netflix app opens as your controller, type your name, and the phone's gyroscope turns it into a motion controller: swing, shake, tilt and aim your way through Hawkins. The prototype runs today.</p>
@@ -432,7 +432,7 @@
   </div>
   <div class="wrap grid">
     <div class="verse__logo span-12 reveal">
-      <img src="img/logo/strangeverse_vines.webp" width="1200" height="491" loading="lazy" alt="Into the Strangeverse: where dimensions get strange">
+      <img src="img/logo/strangeverse_vines.webp?v=5" width="1200" height="491" loading="lazy" alt="Into the Strangeverse: where dimensions get strange">
     </div>
     <div class="col-text col-text--wide reveal">
       <div class="sechead"><span class="num" aria-hidden="true">08</span>
@@ -448,7 +448,7 @@
 
     <!-- dimension cards: grey logo, colour on hover; status chip is plain text -->
     <ul class="dims span-12 reveal">
-      <li class="dim is-live"><div class="dim__logo"><img src="img/logo/strangeverse_vines.webp" width="1200" height="491" loading="lazy" alt="Stranger Things: Into the Strangeverse"></div>
+      <li class="dim is-live"><div class="dim__logo"><img src="img/logo/strangeverse_vines.webp?v=5" width="1200" height="491" loading="lazy" alt="Stranger Things: Into the Strangeverse"></div>
         <span class="status status--live">PLAYABLE</span></li>
       <li class="dim" tabindex="0"><div class="dim__logo"><img class="grey" src="img/logo/hub_squid_grey.png" width="800" height="438" loading="lazy" alt="Squid Game"><img class="colour" src="img/logo/hub_squid.png" width="800" height="438" loading="lazy" alt=""></div>
         <span class="status status--soon">COMING SOON</span></li>
@@ -604,7 +604,7 @@
   <!-- divisor neón de raíces: una sola vez, como entrada al cierre (reemplaza el filete de arriba) -->
   <img class="close__divider" src="img/logo/divider_roots.webp" width="1200" height="223" loading="lazy" alt="" aria-hidden="true">
   <div class="wrap close__inner reveal">
-    <img class="close__logo" src="img/logo/strangeverse_vines.webp" width="1200" height="491" loading="lazy" alt="Into the Strangeverse: where dimensions get strange">
+    <img class="close__logo" src="img/logo/strangeverse_vines.webp?v=5" width="1200" height="491" loading="lazy" alt="Into the Strangeverse: where dimensions get strange">
     <h2 class="close__title">THE PROTOTYPE IS READY TO PLAY. BRING YOUR PHONE.</h2>
     <p class="lead">Live demo available on request — a TV, a Wi-Fi network and up to four phones.</p>
     <!-- EDIT: name / email -->
